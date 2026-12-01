@@ -6,7 +6,7 @@ on:
   pull_request:
 
 env:
-  ODOO_SERIES: "19.0"
+  ODOO_SERIES: "20.0"
 
 jobs:
   lint:
@@ -53,8 +53,8 @@ jobs:
       matrix:
         include:
           - name: oldest supported libraries
-            python: "3.10"
-            packages: "cryptography==3.4.8 lxml==4.8.0"
+            python: "3.12"
+            packages: "cryptography==42.0.8 lxml==5.2.1"
           - name: current libraries, cross-checked with signxml
             python: "3.12"
             packages: "cryptography lxml signxml"

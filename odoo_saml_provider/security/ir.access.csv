@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_saml_idp_key_system,saml_idp.key system,saml_idp.key,base.group_system,crud,
+access_saml_idp_service_provider_system,saml_idp.service_provider system,saml_idp.service_provider,base.group_system,crud,
+access_saml_idp_acs_system,saml_idp.acs system,saml_idp.acs,base.group_system,crud,
+access_saml_idp_attribute_system,saml_idp.attribute system,saml_idp.attribute,base.group_system,crud,
+access_saml_idp_name_id_system,saml_idp.name_id system,saml_idp.name_id,base.group_system,rd,
+access_saml_idp_session_system,saml_idp.session system,saml_idp.session,base.group_system,rd,
+access_saml_idp_pending_system,saml_idp.pending system,saml_idp.pending,base.group_system,r,
+access_saml_idp_logout_system,saml_idp.logout system,saml_idp.logout,base.group_system,r,
+access_saml_idp_event_system,saml_idp.event system,saml_idp.event,base.group_system,r,
+access_saml_idp_metadata_import_system,saml_idp.metadata.import system,saml_idp.metadata.import,base.group_system,crud,

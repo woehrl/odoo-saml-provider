@@ -1,7 +1,7 @@
 {
     "name": "Odoo SAML Provider",
     "summary": "Use Odoo as a SAML 2.0 Identity Provider",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Florian Wöhrl <fw@woehrl.biz>",
     "license": "LGPL-3",
     "category": "Authentication",
@@ -10,7 +10,7 @@
         "python": ["cryptography", "lxml"],
     },
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/templates.xml",
         "views/saml_idp_views.xml",
     ],
