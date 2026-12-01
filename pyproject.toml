@@ -1,0 +1,42 @@
+# Tooling configuration only — this repository holds an Odoo module, not a
+# pip-installable package. Runtime dependencies are declared in
+# odoo_saml_provider/__manifest__.py and mirrored in requirements.txt.
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "S",   # flake8-bandit (security)
+]
+ignore = [
+    "E501",  # long help strings and XML snippets
+    "UP017", # datetime.UTC — the module also runs on Python 3.10
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Odoo module loading imports models/controllers for their registration side effect
+"__init__.py" = ["F401"]
+# Odoo manifests are a bare dict literal by convention
+"__manifest__.py" = ["B018"]
+# Test fixtures use hardcoded secrets and asserts by design
+"tests/*" = ["S101", "S105", "S106", "S303"]
+"odoo_saml_provider/tests/*" = ["S101", "S105", "S106"]
+# SAML authentication-context URNs that merely contain the word "Password"
+"odoo_saml_provider/samlcore/constants.py" = ["S105"]
+# xmlenc-core defines the rsa-oaep-mgf1p key transport with SHA-1 (as OAEP
+# digest and MGF1 hash, not for collision resistance); it is the variant
+# practically every service provider supports
+"odoo_saml_provider/samlcore/xmlenc.py" = ["S303"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "odoo_saml_provider/tests", ".git", ".venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_saml_idp_key_system,saml_idp.key system,model_saml_idp_key,base.group_system,1,1,1,1
+access_saml_idp_service_provider_system,saml_idp.service_provider system,model_saml_idp_service_provider,base.group_system,1,1,1,1
+access_saml_idp_acs_system,saml_idp.acs system,model_saml_idp_acs,base.group_system,1,1,1,1
+access_saml_idp_attribute_system,saml_idp.attribute system,model_saml_idp_attribute,base.group_system,1,1,1,1
+access_saml_idp_name_id_system,saml_idp.name_id system,model_saml_idp_name_id,base.group_system,1,0,0,1
+access_saml_idp_session_system,saml_idp.session system,model_saml_idp_session,base.group_system,1,0,0,1
+access_saml_idp_pending_system,saml_idp.pending system,model_saml_idp_pending,base.group_system,1,0,0,0
+access_saml_idp_logout_system,saml_idp.logout system,model_saml_idp_logout,base.group_system,1,0,0,0
+access_saml_idp_event_system,saml_idp.event system,model_saml_idp_event,base.group_system,1,0,0,0
+access_saml_idp_metadata_import_system,saml_idp.metadata.import system,model_saml_idp_metadata_import,base.group_system,1,1,1,1

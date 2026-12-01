@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= Metadata import wizard ================= -->
+    <record id="view_saml_idp_metadata_import_form" model="ir.ui.view">
+        <field name="name">saml_idp.metadata.import.form</field>
+        <field name="model">saml_idp.metadata.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Service Provider Metadata">
+                <group>
+                    <field name="sp_id" options="{'no_create': True}"/>
+                    <field name="name" invisible="sp_id" placeholder="e.g. Nextcloud"/>
+                    <field name="entity_id"/>
+                </group>
+                <field name="metadata_xml" placeholder="Paste the service provider's metadata XML (EntityDescriptor) here."/>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_saml_idp_metadata_import" model="ir.actions.act_window">
+        <field name="name">Import Service Provider Metadata</field>
+        <field name="res_model">saml_idp.metadata.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ================= Service providers ================= -->
+    <record id="view_saml_idp_service_provider_list" model="ir.ui.view">
+        <field name="name">saml_idp.service_provider.list</field>
+        <field name="model">saml_idp.service_provider</field>
+        <field name="arch" type="xml">
+            <list string="Service Providers">
+                <field name="name"/>
+                <field name="entity_id"/>
+                <field name="access_mode"/>
+                <field name="name_id_format" optional="hide"/>
+                <field name="session_count" string="Sessions"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_saml_idp_service_provider_search" model="ir.ui.view">
+        <field name="name">saml_idp.service_provider.search</field>
+        <field name="model">saml_idp.service_provider</field>
+        <field name="arch" type="xml">
+            <search string="Service Providers">
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('entity_id', 'ilike', self)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_saml_idp_service_provider_form" model="ir.ui.view">
+        <field name="name">saml_idp.service_provider.form</field>
+        <field name="model">saml_idp.service_provider</field>
+        <field name="arch" type="xml">
+            <form string="Service Provider">
+                <header>
+                    <button name="%(action_saml_idp_metadata_import)d" type="action" string="Update from Metadata"
+                            invisible="not id"/>
+                    <button name="action_view_sessions" type="object" string="Sessions" invisible="not id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Nextcloud"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="entity_id" placeholder="https://app.example.com/saml/metadata"/>
+                        </group>
+                        <group>
+                            <field name="access_mode"/>
+                            <field name="group_ids" widget="many2many_tags" invisible="access_mode != 'groups'"
+                                   required="access_mode == 'groups'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Endpoints" name="endpoints">
+                            <field name="acs_ids">
+                                <list editable="bottom">
+                                    <field name="index"/>
+                                    <field name="url" placeholder="https://app.example.com/saml/acs"/>
+                                    <field name="is_default"/>
+                                </list>
+                            </field>
+                            <div class="text-muted mb-3">
+                                Responses are only ever delivered to the assertion consumer services listed here,
+                                using the HTTP-POST binding.
+                            </div>
+                            <group string="Single Logout">
+                                <field name="slo_url" placeholder="https://app.example.com/saml/slo"/>
+                                <field name="slo_response_url" invisible="not slo_url"/>
+                                <field name="slo_binding" invisible="not slo_url"/>
+                            </group>
+                        </page>
+                        <page string="Signing &amp; Encryption" name="security">
+                            <group>
+                                <group string="Requests from the Application">
+                                    <field name="require_signed_requests"/>
+                                    <field name="allow_sha1"/>
+                                </group>
+                                <group string="Responses to the Application">
+                                    <field name="sign_response"/>
+                                    <field name="sign_assertion"/>
+                                    <field name="signature_algorithm"/>
+                                    <field name="digest_algorithm"/>
+                                    <field name="assertion_lifetime"/>
+                                    <field name="session_lifetime"/>
+                                </group>
+                            </group>
+                            <group string="Application Signing Certificates">
+                                <field name="signing_certificates" nolabel="1" colspan="2"
+                                       placeholder="-----BEGIN CERTIFICATE-----&#10;…&#10;-----END CERTIFICATE-----"/>
+                            </group>
+                            <group string="Assertion Encryption">
+                                <field name="encrypt_assertion"/>
+                                <field name="data_encryption_algorithm" invisible="not encrypt_assertion"/>
+                                <field name="key_transport_algorithm" invisible="not encrypt_assertion"/>
+                                <field name="encryption_certificate"
+                                       placeholder="-----BEGIN CERTIFICATE-----&#10;…&#10;-----END CERTIFICATE-----"/>
+                            </group>
+                        </page>
+                        <page string="Subject &amp; Attributes" name="attributes">
+                            <group>
+                                <group string="NameID">
+                                    <field name="name_id_format"/>
+                                    <field name="name_id_format_strict"/>
+                                    <field name="name_id_source"/>
+                                </group>
+                                <group string="IdP-Initiated Sign-In">
+                                    <field name="allow_idp_initiated"/>
+                                    <field name="default_relay_state" invisible="not allow_idp_initiated"/>
+                                    <field name="idp_initiated_url" widget="CopyClipboardChar"
+                                           invisible="not idp_initiated_url"/>
+                                </group>
+                            </group>
+                            <field name="attribute_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="friendly_name" optional="show"/>
+                                    <field name="name_format" optional="show"/>
+                                    <field name="source"/>
+                                    <field name="static_value" invisible="source != 'static'"
+                                           required="source == 'static'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_saml_idp_service_provider" model="ir.actions.act_window">
+        <field name="name">Service Providers</field>
+        <field name="res_model">saml_idp.service_provider</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect an application</p>
+            <p>Register the applications that sign users in through this Odoo, by hand or from their SAML metadata.</p>
+        </field>
+    </record>
+
+    <!-- ================= Signing keys ================= -->
+    <record id="view_saml_idp_key_list" model="ir.ui.view">
+        <field name="name">saml_idp.key.list</field>
+        <field name="model">saml_idp.key</field>
+        <field name="arch" type="xml">
+            <list string="Signing Keys" decoration-muted="expired" decoration-bf="signing">
+                <field name="name"/>
+                <field name="signing"/>
+                <field name="fingerprint" optional="show"/>
+                <field name="not_after"/>
+                <field name="expired" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_saml_idp_key_form" model="ir.ui.view">
+        <field name="name">saml_idp.key.form</field>
+        <field name="model">saml_idp.key</field>
+        <field name="arch" type="xml">
+            <form string="Signing Key">
+                <header>
+                    <button name="action_use_for_signing" type="object" string="Use for Signing" class="btn-primary"
+                            invisible="not id or signing or not active"
+                            confirm="Sign with this key from now on? Service providers must already know its certificate."/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="alert alert-info" role="alert" invisible="id">
+                        Save without key material to generate a new RSA key with a self-signed certificate,
+                        or paste an existing key pair below.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="signing"/>
+                        </group>
+                        <group invisible="not id">
+                            <field name="subject"/>
+                            <field name="not_before"/>
+                            <field name="not_after"/>
+                        </group>
+                    </group>
+                    <group invisible="not id">
+                        <field name="fingerprint"/>
+                    </group>
+                    <group string="Certificate">
+                        <field name="certificate_pem" nolabel="1" colspan="2" readonly="id"/>
+                    </group>
+                    <group string="Private Key" invisible="id" groups="base.group_system">
+                        <field name="private_key_pem" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_saml_idp_key" model="ir.actions.act_window">
+        <field name="name">Signing Keys</field>
+        <field name="res_model">saml_idp.key</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ================= Sessions ================= -->
+    <record id="view_saml_idp_session_list" model="ir.ui.view">
+        <field name="name">saml_idp.session.list</field>
+        <field name="model">saml_idp.session</field>
+        <field name="arch" type="xml">
+            <list string="Sessions" create="0" edit="0">
+                <field name="create_date" string="Signed In"/>
+                <field name="user_id"/>
+                <field name="sp_id"/>
+                <field name="name_id" optional="show"/>
+                <field name="name_id_format" optional="hide"/>
+                <field name="expires_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_saml_idp_session_search" model="ir.ui.view">
+        <field name="name">saml_idp.session.search</field>
+        <field name="model">saml_idp.session</field>
+        <field name="arch" type="xml">
+            <search string="Sessions">
+                <field name="user_id"/>
+                <field name="sp_id"/>
+                <field name="name_id"/>
+                <group>
+                    <filter name="group_sp" string="Service Provider" context="{'group_by': 'sp_id'}"/>
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_saml_idp_session" model="ir.actions.act_window">
+        <field name="name">Sessions</field>
+        <field name="res_model">saml_idp.session</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ================= Audit events ================= -->
+    <record id="view_saml_idp_event_list" model="ir.ui.view">
+        <field name="name">saml_idp.event.list</field>
+        <field name="model">saml_idp.event</field>
+        <field name="arch" type="xml">
+            <list string="Events" create="0" edit="0" delete="0"
+                  decoration-danger="event_type in ('sso_denied', 'sso_error', 'slo_error')"
+                  decoration-warning="event_type == 'slo_partial'">
+                <field name="create_date" string="Time"/>
+                <field name="event_type"/>
+                <field name="sp_id"/>
+                <field name="user_id"/>
+                <field name="description"/>
+                <field name="ip_address" optional="show"/>
+                <field name="user_agent" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_saml_idp_event_search" model="ir.ui.view">
+        <field name="name">saml_idp.event.search</field>
+        <field name="model">saml_idp.event</field>
+        <field name="arch" type="xml">
+            <search string="Events">
+                <field name="sp_id"/>
+                <field name="user_id"/>
+                <field name="ip_address"/>
+                <filter name="failures" string="Problems"
+                        domain="[('event_type', 'in', ('sso_denied', 'sso_error', 'slo_error', 'slo_partial'))]"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'event_type'}"/>
+                    <filter name="group_sp" string="Service Provider" context="{'group_by': 'sp_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_saml_idp_event" model="ir.actions.act_window">
+        <field name="name">Events</field>
+        <field name="res_model">saml_idp.event</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ================= Settings ================= -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.saml_idp</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="95"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="SAML Provider" string="SAML Provider" name="odoo_saml_provider"
+                     logo="/base/static/description/settings.png">
+                    <block title="Identity Provider" name="saml_idp_settings">
+                        <setting id="saml_idp_base_url" string="Public Base URL"
+                                 help="Stable https address of this Odoo. Every SAML endpoint is published below it.">
+                            <field name="saml_idp_base_url" placeholder="https://odoo.example.com"/>
+                        </setting>
+                        <setting id="saml_idp_entity_id" string="Entity ID"
+                                 help="Leave empty to use &lt;base URL&gt;/saml/idp/metadata.">
+                            <field name="saml_idp_entity_id"/>
+                        </setting>
+                        <setting id="saml_idp_want_signed" string="Require Signed Authentication Requests"
+                                 help="Applies to every service provider and is announced in the metadata.">
+                            <field name="saml_idp_want_authn_requests_signed"/>
+                        </setting>
+                        <setting id="saml_idp_clock_skew" string="Clock Skew"
+                                 help="Tolerated clock difference to service providers in seconds (default 120).">
+                            <field name="saml_idp_clock_skew"/>
+                        </setting>
+                        <setting id="saml_idp_allow_http" string="Allow Plain HTTP"
+                                 help="For local development only. Never enable this in production.">
+                            <field name="saml_idp_allow_http"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_saml_idp_settings" model="ir.actions.act_window">
+        <field name="name">SAML Provider Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'odoo_saml_provider'}</field>
+    </record>
+
+    <!-- ================= Menus ================= -->
+    <menuitem id="menu_saml_idp_root" name="SAML Provider" parent="base.menu_administration" sequence="51"
+              groups="base.group_system"/>
+    <menuitem id="menu_saml_idp_service_provider" name="Service Providers" parent="menu_saml_idp_root"
+              action="action_saml_idp_service_provider" sequence="10"/>
+    <menuitem id="menu_saml_idp_metadata_import" name="Import Metadata" parent="menu_saml_idp_root"
+              action="action_saml_idp_metadata_import" sequence="15"/>
+    <menuitem id="menu_saml_idp_key" name="Signing Keys" parent="menu_saml_idp_root"
+              action="action_saml_idp_key" sequence="20"/>
+    <menuitem id="menu_saml_idp_session" name="Sessions" parent="menu_saml_idp_root"
+              action="action_saml_idp_session" sequence="30"/>
+    <menuitem id="menu_saml_idp_event" name="Events" parent="menu_saml_idp_root"
+              action="action_saml_idp_event" sequence="40"/>
+    <menuitem id="menu_saml_idp_settings" name="Settings" parent="menu_saml_idp_root"
+              action="action_saml_idp_settings" sequence="90"/>
+</odoo>

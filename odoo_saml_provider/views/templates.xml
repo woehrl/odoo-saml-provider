@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HTTP-POST binding: a self-submitting form that carries the SAML message
+         to the service provider (SAML bindings 3.5). Deliberately free of any
+         Odoo assets and of the Odoo CSRF token: this form posts to another site. -->
+    <template id="post_form" name="SAML POST Binding">&lt;!DOCTYPE html&gt;
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="robots" content="noindex"/>
+        <title>Signing in…</title>
+    </head>
+    <body onload="document.forms[0].submit()">
+        <form method="post" t-att-action="url">
+            <input type="hidden" t-att-name="param" t-att-value="value"/>
+            <input t-if="relay_state is not None" type="hidden" name="RelayState" t-att-value="relay_state"/>
+            <noscript>
+                <p>Your browser does not run JavaScript. Press the button to continue.</p>
+                <button type="submit">Continue</button>
+            </noscript>
+        </form>
+    </body>
+</html>
+    </template>
+
+    <template id="error_page" name="SAML Error">&lt;!DOCTYPE html&gt;
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="robots" content="noindex"/>
+        <title>Sign-in problem</title>
+        <style>
+            body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f7; color: #212529; }
+            main { max-width: 32rem; margin: 12vh auto; padding: 2rem; background: #fff; border-radius: .5rem;
+                   box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+            h1 { font-size: 1.25rem; margin: 0 0 1rem; }
+            p { margin: 0 0 .75rem; line-height: 1.5; }
+            .detail { color: #5f636f; }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>The single sign-on request could not be processed</h1>
+            <p class="detail" t-out="message"/>
+            <p>Return to the application and try again. If the problem persists, contact your administrator.</p>
+        </main>
+    </body>
+</html>
+    </template>
+
+    <template id="logout_page" name="SAML Logout Result">&lt;!DOCTYPE html&gt;
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="robots" content="noindex"/>
+        <title>Logged out</title>
+        <style>
+            body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f7; color: #212529; }
+            main { max-width: 32rem; margin: 12vh auto; padding: 2rem; background: #fff; border-radius: .5rem;
+                   box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+            h1 { font-size: 1.25rem; margin: 0 0 1rem; }
+            p { margin: 0 0 .75rem; line-height: 1.5; }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>You are logged out of Odoo</h1>
+            <p>At least one application did not confirm the logout and may still be signed in.
+               Close your browser to end those sessions.</p>
+            <p><a href="/web/login">Back to the login page</a></p>
+        </main>
+    </body>
+</html>
+    </template>
+</odoo>
