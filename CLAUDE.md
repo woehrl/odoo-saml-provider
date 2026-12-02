@@ -4,6 +4,18 @@ Odoo module `odoo_saml_provider`: a SAML 2.0 Identity Provider. Users sign in
 to third-party applications (service providers, SPs) with their Odoo account.
 Start with `README.md`, `docs/architecture.md` and `docs/security.md`.
 
+## Current State
+
+- **The Odoo layer has never been executed.** Models, controllers, views,
+  access files and `odoo_saml_provider/tests/` were written and reviewed
+  against the Odoo 18/19/20 sources only. `security/ir.access.csv` on `20.0`
+  was not even reviewed. The first real install and test run on each series is
+  the next step; expect fixes. Remove this section once all three are green.
+- **The protocol core is verified**: `pytest` (111 tests), ruff, bandit and
+  pip-audit pass.
+- **No CI yet, on purpose.** Do not add `.github/workflows/` unless asked;
+  the plan and the draft workflow are in `docs/ci.md`.
+
 ## Hard Constraints
 
 - **No features beyond what was asked.** Propose additions separately.
