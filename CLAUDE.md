@@ -48,12 +48,14 @@ Version differences in Python belong in `compat.py`, nowhere else. Change
 ```
 ruff check .
 bandit -r . -c pyproject.toml -ll
-pip-audit -r requirements.txt
+pip-audit -r requirements-dev.txt
 pytest                                   # protocol core, no Odoo needed
 odoo-bin -d <db> -i odoo_saml_provider --test-enable --test-tags /odoo_saml_provider --stop-after-init
 ```
 
 Codify lint exceptions in `pyproject.toml` with a comment, not inline.
+
+`requirements.txt` stays empty: Odoo.sh pip-installs it when the repository is a submodule, and a minimum for a package Odoo ships (`cryptography`, `lxml`) installs a second copy next to the system packages, which broke an Odoo.sh staging database on 2026-12-02 (`odoo-oidc-provider`). Libraries for tests outside Odoo go into `requirements-dev.txt`.
 
 ## Layout
 

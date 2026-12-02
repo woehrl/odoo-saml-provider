@@ -102,7 +102,7 @@ Fix bugs on `18.0` and merge forward.
 ```
 ruff check .                          # style + security lint
 bandit -r . -c pyproject.toml -ll     # SAST, medium+ severity
-pip-audit -r requirements.txt         # known CVEs in dependencies
+pip-audit -r requirements-dev.txt     # known CVEs in dependencies
 pytest                                # protocol core, no Odoo needed
 odoo-bin -d <db> -i odoo_saml_provider --test-enable --test-tags /odoo_saml_provider --stop-after-init
 ```
