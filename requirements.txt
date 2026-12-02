@@ -1,2 +1,10 @@
-cryptography>=3.4.8
-lxml>=4.8.0
+# Empty on purpose. The module needs only what Odoo itself ships (lxml,
+# cryptography), so there is nothing to install.
+#
+# Odoo.sh runs "pip install --user -r requirements.txt" on this file when the
+# repository is a submodule. A minimum version for a package Odoo ships makes it
+# install a second copy next to the system packages; with cryptography that
+# stopped Odoo from starting (odoo-oidc-provider, 2026-12-02). List a package
+# here only if Odoo does not bring it.
+#
+# Libraries for the protocol-core tests outside Odoo: requirements-dev.txt.
