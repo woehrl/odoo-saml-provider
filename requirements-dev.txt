@@ -1,0 +1,4 @@
+# For running the protocol-core tests (pytest) and pip-audit outside Odoo.
+# Not read by Odoo.sh; inside Odoo these libraries come with Odoo.
+cryptography>=3.4.8
+lxml>=4.8.0

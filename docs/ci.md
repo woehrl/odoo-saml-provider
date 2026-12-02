@@ -14,7 +14,7 @@ Run on every push to `18.0`, `19.0`, `20.0` and on every pull request:
 |-----|--------------|
 | lint | `ruff check .` |
 | security | `bandit -r . -c pyproject.toml -ll` |
-| dependencies | `pip-audit -r requirements.txt` |
+| dependencies | `pip-audit -r requirements-dev.txt` |
 | core | `pytest` for the protocol core, twice: with the oldest library versions the Odoo series runs on, and with current ones plus `signxml` as an independent verifier |
 | odoo | installs the module in the official `odoo:<series>` image against a PostgreSQL service and runs the `HttpCase` tests |
 
@@ -83,7 +83,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pip-audit
-      - run: pip-audit -r requirements.txt
+      - run: pip-audit -r requirements-dev.txt
 
   core:
     name: Protocol core (${{ matrix.name }})

@@ -1,6 +1,7 @@
 # Tooling configuration only — this repository holds an Odoo module, not a
 # pip-installable package. Runtime dependencies are declared in
-# odoo_saml_provider/__manifest__.py and mirrored in requirements.txt.
+# odoo_saml_provider/__manifest__.py. requirements.txt stays empty on purpose
+# (Odoo.sh installs it); requirements-dev.txt is for tests outside Odoo.
 
 [tool.ruff]
 target-version = "py310"
