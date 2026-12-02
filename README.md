@@ -7,6 +7,14 @@ The module is called `odoo_saml_provider`. It has no dependencies beyond what
 Odoo itself ships (`lxml`, `cryptography`) and needs no changes to `odoo.conf`
 other than `proxy_mode = True` behind a TLS-terminating reverse proxy.
 
+## Status
+
+**Pre-release, not yet run against a live Odoo.** The protocol core is covered
+by an automated test suite (see *Development*). The Odoo layer — models,
+controllers, views, access rights — and its integration tests have been
+written and reviewed against the Odoo 18, 19 and 20 sources, but not executed
+yet. Do not use it in production before that has happened.
+
 ## Supported Odoo versions
 
 One branch per Odoo series, as usual for Odoo modules:
@@ -103,9 +111,13 @@ odoo-bin -d <db> -i odoo_saml_provider --test-enable --test-tags /odoo_saml_prov
 bindings, messages, metadata), validates everything the IdP emits against the
 OASIS XML schemas and cross-checks signatures with `signxml`. The Odoo tests
 in `odoo_saml_provider/tests` play the service provider's part against a
-running Odoo. CI runs all of it (`.github/workflows/ci.yml`).
+running Odoo.
 
-Further reading: `docs/architecture.md`, `docs/security.md`.
+There is no CI yet; the checks above are run by hand. Running them on GitHub
+Actions for every branch is planned — `docs/ci.md` describes the intended jobs
+and holds the draft workflow.
+
+Further reading: `docs/architecture.md`, `docs/security.md`, `docs/ci.md`.
 
 ## License
 
