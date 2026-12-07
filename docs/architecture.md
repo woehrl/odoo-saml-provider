@@ -57,7 +57,8 @@ SP ──AuthnRequest──▶ /saml/idp/sso            (cross-site, no session 
                        park as saml_idp.pending, random token
         303 ─────────▶ /saml/idp/sso/continue?t=…   (same-site, session cookie)
                        not signed in  → /web/login?redirect=…continue…
-                       ForceAuthn     → end session, then login
+                       ForceAuthn     → page "Sign in again?"; POST (CSRF) ends
+                                        the session, then login; Cancel → AuthnFailed
                        user allowed?  → build assertion, sign, (encrypt)
         200 ─────────▶ auto-submitting form ──SAMLResponse──▶ SP ACS
 ```
