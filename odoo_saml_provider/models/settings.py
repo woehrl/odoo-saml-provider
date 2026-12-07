@@ -13,6 +13,7 @@ from .provider import (
     SESSION_AUTHN_INSTANT,
     url_problem,
 )
+from .session import DEFAULT_EVENT_RETENTION_DAYS, PARAM_EVENT_RETENTION
 
 
 class ResConfigSettings(models.TransientModel):
@@ -49,6 +50,13 @@ class ResConfigSettings(models.TransientModel):
         help="Tolerated clock difference to service providers. 0 uses the default of 120 seconds.",
     )
 
+    saml_idp_event_retention_days = fields.Integer(
+        string="Keep Events (days)",
+        config_parameter=PARAM_EVENT_RETENTION,
+        default=DEFAULT_EVENT_RETENTION_DAYS,
+        help="Audit events older than this are deleted by the daily cleanup. 0 keeps them for good.",
+    )
+
     def set_values(self):
         for settings in self:
             base_url = (settings.saml_idp_base_url or "").strip().rstrip("/")
@@ -63,6 +71,8 @@ class ResConfigSettings(models.TransientModel):
                 raise ValidationError(self.env._("The entity ID is limited to 1024 characters."))
             if not 0 <= settings.saml_idp_clock_skew <= 600:
                 raise ValidationError(self.env._("The clock skew must be between 0 and 600 seconds."))
+            if settings.saml_idp_event_retention_days < 0:
+                raise ValidationError(self.env._("The number of days events are kept cannot be negative."))
         return super().set_values()
 
 

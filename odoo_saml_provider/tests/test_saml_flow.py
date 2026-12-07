@@ -11,12 +11,13 @@ from urllib.parse import parse_qs, urlsplit
 
 from lxml import html
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import HttpCase, new_test_user, tagged
 from odoo.tools import mute_logger
 
 from .. import compat
 from ..models.provider import PARAM_ALLOW_HTTP, PARAM_BASE_URL, PARAM_WANT_SIGNED, SESSION_AUTHN_INSTANT
+from ..models.session import PARAM_EVENT_RETENTION
 from ..samlcore import bindings, dsig, keys, messages, xmlutil
 from ..samlcore import constants as c
 from ..samlcore.errors import SAMLRequestError
@@ -77,6 +78,11 @@ class TestSamlIdp(HttpCase):
         cls.portal = new_test_user(
             env, login="saml_portal", password="saml_portal_pw1", groups="base.group_portal",
             name="Portal User", email="portal@example.com",
+        )
+        # Login is an e-mail address; the contact carries a different one.
+        cls.mail_user = new_test_user(
+            env, login="mia@example.com", password="mia@example.com_pw1", groups="base.group_user",
+            name="Mia Mail", email="mia.private@example.org",
         )
 
     # ------------------------------------------------------------------
@@ -149,7 +155,9 @@ class TestSamlIdp(HttpCase):
     def _assert_error_page(self, response, status=400):
         self.assertEqual(response.status_code, status, response.text[:500])
         self.assertIn("could not be processed", response.text)
-        self.assertNotIn("SAMLResponse", response.text)
+        # Nothing is delivered anywhere: the page has no form. (Its text may
+        # well name a parameter such as SAMLResponse.)
+        self.assertFalse(html.fromstring(response.text).forms)
 
     # ------------------------------------------------------------------
     # Metadata
@@ -235,10 +243,14 @@ class TestSamlIdp(HttpCase):
             a.get("Name"): [v.text for v in a.findall("saml:AttributeValue", NS)]
             for a in assertion.findall("saml:AttributeStatement/saml:Attribute", NS)
         }
-        self.assertEqual(attributes["email"], ["sam@example.com"])
+        # The login "saml_user" is no e-mail address, and the contact's e-mail is never used.
+        self.assertNotIn("email", attributes)
         self.assertEqual(attributes["displayName"], ["Sam L. User"])
         self.assertEqual(attributes["tenant"], ["acme"])
+        # External IDs, implied groups included; never the translatable display names.
         self.assertIn("base.group_user", attributes["groups"])
+        self.assertEqual(attributes["groups"], sorted(set(attributes["groups"])))
+        self.assertTrue(all("." in group and " " not in group for group in attributes["groups"]))
 
         session = self.env["saml_idp.session"].search([("sp_id", "=", self.sp.id)])
         self.assertEqual(len(session), 1)
@@ -375,9 +387,9 @@ class TestSamlIdp(HttpCase):
 
     def test_name_id_formats(self):
         policy = '<samlp:NameIDPolicy Format="%s" AllowCreate="true"/>'
-        _id, final = self._sso(self.user, children=policy % c.NAMEID_EMAIL)
+        _id, final = self._sso(self.mail_user, children=policy % c.NAMEID_EMAIL)
         name_id = self._saml_response(final)[2].find(".//saml:NameID", NS)
-        self.assertEqual((name_id.text, name_id.get("Format")), ("sam@example.com", c.NAMEID_EMAIL))
+        self.assertEqual((name_id.text, name_id.get("Format")), ("mia@example.com", c.NAMEID_EMAIL))
 
         values = []
         for _round in range(2):
@@ -403,13 +415,39 @@ class TestSamlIdp(HttpCase):
             self.sp._negotiate_name_id_format(c.NAMEID_EMAIL)
         self.assertEqual(self.sp._negotiate_name_id_format(None), c.NAMEID_UNSPECIFIED)
 
+    def test_email_is_the_login(self):
+        """Users can edit their contact's e-mail, so it must never identify them."""
+        def answer(user, **request_kwargs):
+            _id, final = self._sso(user, **request_kwargs)
+            root = self._saml_response(final)[2]
+            attributes = {
+                a.get("Name"): [v.text for v in a.findall("saml:AttributeValue", NS)]
+                for a in root.findall(".//saml:Attribute", NS)
+            }
+            return root, attributes
+
+        policy = f'<samlp:NameIDPolicy Format="{c.NAMEID_EMAIL}"/>'
+        self.sp.name_id_source = "email"
+        # The user points the contact's e-mail at somebody else's address.
+        self.mail_user.partner_id.email = "sam@example.com"
+        for request_kwargs in ({}, {"children": policy}):
+            root, attributes = answer(self.mail_user, **request_kwargs)
+            self.assertEqual(root.findtext(".//saml:NameID", namespaces=NS), "mia@example.com")
+            self.assertEqual(attributes["email"], ["mia@example.com"])
+
+        # A login that is no address: no e-mail attribute, and no e-mail NameID.
+        for request_kwargs in ({}, {"children": policy}):
+            root, attributes = answer(self.user, **request_kwargs)
+            self.assertEqual(self._status(root), [c.STATUS_RESPONDER, c.SUB_INVALID_NAMEID_POLICY])
+            self.assertIsNone(root.find(".//saml:NameID", NS))
+
     def test_encrypted_assertion(self):
         self.sp.write({"encryption_certificate": self.sp_cert_pem, "encrypt_assertion": True})
         _id, final = self._sso(self.user)
         _action, fields, root = self._saml_response(final)
         self.assertIsNone(root.find("saml:Assertion", NS))
         self.assertIsNotNone(root.find("saml:EncryptedAssertion", NS))
-        self.assertNotIn(b"sam@example.com", bindings.post_decode(fields["SAMLResponse"]))
+        self.assertNotIn(b"Sam L. User", bindings.post_decode(fields["SAMLResponse"]))
         with self.assertRaises(ValidationError):
             self.sp2.encrypt_assertion = True
 
@@ -635,3 +673,96 @@ class TestSamlIdp(HttpCase):
         self.env["saml_idp.flow.mixin"]._gc_expired()
         self.assertFalse(self.env["saml_idp.pending"].search([]))
         self.assertFalse(self.env["saml_idp.session"].search([]))
+
+    def test_old_events_are_deleted(self):
+        Event = self.env["saml_idp.event"]
+        Parameter = self.env["ir.config_parameter"].sudo()
+
+        def old_event(days):
+            event = Event._log("sso", "old")
+            event.flush_recordset()
+            self.env.cr.execute(
+                "UPDATE saml_idp_event SET create_date = now() at time zone 'utc' - make_interval(days => %s) "
+                "WHERE id = %s", [days, event.id],
+            )
+            event.invalidate_recordset()
+            return event
+
+        # Without a setting, events are kept for 180 days.
+        Parameter.search([("key", "=", PARAM_EVENT_RETENTION)]).unlink()
+        self.assertEqual(Event._retention_days(), 180)
+        recent, expired = old_event(170), old_event(190)
+        Event._gc_events()
+        self.assertTrue(recent.exists())
+        self.assertFalse(expired.exists())
+
+        compat.set_param_str(self.env, PARAM_EVENT_RETENTION, "30")
+        Event._gc_events()
+        self.assertFalse(recent.exists())
+
+        # 0 keeps everything; nonsense falls back to the default.
+        compat.set_param_str(self.env, PARAM_EVENT_RETENTION, "0")
+        ancient = old_event(4000)
+        Event._gc_events()
+        self.assertTrue(ancient.exists())
+        for value in ("-5", "soon"):
+            compat.set_param_str(self.env, PARAM_EVENT_RETENTION, value)
+            self.assertEqual(Event._retention_days(), 180)
+
+    # ------------------------------------------------------------------
+    # Administration
+    # ------------------------------------------------------------------
+    def test_models_are_for_administrators_only(self):
+        """The tests above run as superuser; this is what the access file grants."""
+        admin = new_test_user(self.env, login="saml_admin", groups="base.group_system")
+        models = [
+            "saml_idp.service_provider", "saml_idp.acs", "saml_idp.attribute", "saml_idp.name_id", "saml_idp.key",
+            "saml_idp.session", "saml_idp.pending", "saml_idp.logout", "saml_idp.event",
+        ]
+        for model in models:
+            self.env[model].with_user(admin).search([], limit=1).read()
+            with self.assertRaises(AccessError, msg=model):
+                self.env[model].with_user(self.user).search([], limit=1)
+        sp = self.env["saml_idp.service_provider"].with_user(admin).create({
+            "name": "By hand", "entity_id": "https://hand.example.com/sp",
+            "acs_ids": [(0, 0, {"url": "https://hand.example.com/acs", "is_default": True})],
+        })
+        sp.write({"access_mode": "all"})
+        key = self.env["saml_idp.key"].with_user(admin).create({"name": "Second key"})
+        self.assertTrue(key.fingerprint)
+        key.unlink()
+        sp.unlink()
+        wizard = self.env["saml_idp.metadata.import"].with_user(admin).create({"metadata_xml": "<html/>"})
+        with self.assertRaises(UserError):
+            wizard.action_import()
+        with self.assertRaises(AccessError):
+            self.env["saml_idp.metadata.import"].with_user(self.user).create({"metadata_xml": "<html/>"})
+
+    def test_views_load_for_an_administrator(self):
+        admin = new_test_user(self.env, login="saml_admin2", groups="base.group_system")
+        for xmlid in (
+            "action_saml_idp_service_provider", "action_saml_idp_key", "action_saml_idp_session",
+            "action_saml_idp_event", "action_saml_idp_metadata_import",
+        ):
+            action = self.env.ref(f"odoo_saml_provider.{xmlid}")
+            modes = [(False, mode) for mode in action.view_mode.split(",")] + [(False, "search")]
+            views = self.env[action.res_model].with_user(admin).get_views(modes)
+            self.assertTrue(views["views"], xmlid)
+        self.assertTrue(self.env["saml_idp.service_provider"].with_user(admin).get_views([(False, "form")])["views"])
+        self.assertTrue(self.env["saml_idp.key"].with_user(admin).get_views([(False, "form")])["views"])
+
+        # The settings page: every field of the module is there and saving works.
+        Settings = self.env["res.config.settings"].with_user(admin)
+        arch = Settings.get_views([(False, "form")])["views"]["form"]["arch"]
+        for field in ("saml_idp_base_url", "saml_idp_entity_id", "saml_idp_want_authn_requests_signed",
+                      "saml_idp_clock_skew", "saml_idp_event_retention_days", "saml_idp_allow_http"):
+            self.assertIn(f'name="{field}"', arch)
+        settings = Settings.create({})
+        self.assertEqual(settings.saml_idp_event_retention_days, 180)
+        settings.write({"saml_idp_event_retention_days": 0, "saml_idp_clock_skew": 60})
+        settings.execute()
+        self.assertEqual(self.env["saml_idp.event"]._retention_days(), 0)
+        self.assertEqual(self.provider._config().clock_skew, 60)
+        self.assertEqual(Settings.create({}).saml_idp_event_retention_days, 0)
+        with self.assertRaises(ValidationError):
+            Settings.create({"saml_idp_base_url": "ftp://odoo.example.com"}).execute()
