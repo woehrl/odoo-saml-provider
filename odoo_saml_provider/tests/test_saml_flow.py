@@ -246,7 +246,10 @@ class TestSamlIdp(HttpCase):
         self.assertNotIn("email", attributes)
         self.assertEqual(attributes["displayName"], ["Sam L. User"])
         self.assertEqual(attributes["tenant"], ["acme"])
+        # External IDs, implied groups included; never the translatable display names.
         self.assertIn("base.group_user", attributes["groups"])
+        self.assertEqual(attributes["groups"], sorted(set(attributes["groups"])))
+        self.assertTrue(all("." in group and " " not in group for group in attributes["groups"]))
 
         session = self.env["saml_idp.session"].search([("sp_id", "=", self.sp.id)])
         self.assertEqual(len(session), 1)

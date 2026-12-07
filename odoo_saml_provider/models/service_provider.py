@@ -26,8 +26,7 @@ ATTRIBUTE_SOURCES = [
     ("phone", "Phone"),
     ("company", "Company name"),
     ("company_id", "Company ID"),
-    ("groups", "Group names (multi-valued)"),
-    ("group_xmlids", "Group external IDs (multi-valued)"),
+    ("group_xmlids", "Groups (external IDs, multi-valued)"),
     ("static", "Fixed value"),
 ]
 
@@ -475,11 +474,14 @@ class SamlIdpAttribute(models.Model):
             return [user.company_id.id]
         if source == "phone":
             return [user.partner_id.phone]
-        if source == "groups":
-            return compat.user_groups(user).sorted("id").mapped("full_name")
         if source == "group_xmlids":
-            groups = compat.user_groups(user).sorted("id")
-            return [xmlid for xmlid in groups.get_external_id().values() if xmlid]
+            # External IDs (module.name), implied groups included. Display
+            # names are not offered: they are translated, so they depend on
+            # the language a response happens to be built in, and anybody who
+            # may edit groups can rename them. A group without an external ID
+            # is left out.
+            groups = compat.user_groups(user.sudo())
+            return sorted({xmlid for xmlids in groups._get_external_ids().values() for xmlid in xmlids})
         if source == "email":
             return [login_address(user)]
         return [user[source]]  # login, name, lang, tz
