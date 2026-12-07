@@ -9,11 +9,19 @@ other than `proxy_mode = True` behind a TLS-terminating reverse proxy.
 
 ## Status
 
-**Pre-release, not yet run against a live Odoo.** The protocol core is covered
-by an automated test suite (see *Development*). The Odoo layer — models,
-controllers, views, access rights — and its integration tests have been
-written and reviewed against the Odoo 18, 19 and 20 sources, but not executed
-yet. Do not use it in production before that has happened.
+**Tested, not yet used in production.** As of 2026-12-07:
+
+- The module installs on Odoo 18, 19 and 20 and its test suite passes there
+  (30 tests each, including the administration views and access rights).
+- The protocol core has its own suite (111 tests, see *Development*).
+- An independent service provider — pysaml2 7.5 with the xmlsec1 binary —
+  accepted the metadata, the signed responses and assertions over both
+  bindings, an encrypted assertion and a single logout against Odoo 19.
+- The administration views were opened in a browser on Odoo 19.
+
+What has not happened yet: a connection to the application you intend to use
+it with. Do that on a staging system first; service providers differ in what
+they accept.
 
 ## Supported Odoo versions
 
@@ -60,17 +68,21 @@ Fix bugs on `18.0` and merge forward.
   `IsPassive`, `NameIDPolicy`, `RequestedAuthnContext`,
   `AssertionConsumerServiceURL` / `…Index`, requested `Subject`.
 - **NameID formats**: unspecified (login, e-mail or user id), emailAddress,
-  persistent (opaque, per user and application), transient.
+  persistent (opaque, per user and application), transient. The e-mail address
+  is always the **login**, never the e-mail of the contact, which users can
+  change themselves (see `docs/security.md`).
 - **Responses**: signed response and/or signed assertion
   (RSA-SHA256/384/512), optionally encrypted assertion (AES-GCM or AES-CBC,
-  RSA-OAEP key transport), attribute statement from a per-application mapping.
+  RSA-OAEP key transport), attribute statement from a per-application mapping
+  (login, e-mail, name, language, company, groups as external IDs, fixed values).
 - **Single Logout profile**: started by an application or by logging out of
   Odoo; the browser is taken through every application signed in from the same
   Odoo session (front-channel, HTTP-Redirect or HTTP-POST per application),
   with `PartialLogout` reported when an application cannot be reached.
 - **Metadata**: signed IdP metadata with zero-downtime key rollover; import of
   SP metadata.
-- **Audit log** of sign-ins, refusals and logouts with IP address and user agent.
+- **Audit log** of sign-ins, refusals and logouts with IP address and user
+  agent; entries are deleted after 180 days (configurable).
 
 ## What is not implemented
 
@@ -94,6 +106,13 @@ Fix bugs on `18.0` and merge forward.
 - Upload each application's signing certificate and require signed requests
   where the application supports it. Logout messages must always be signed.
 - Restrict who may sign in per application (internal users, all users, or groups).
+- Identify users by the persistent NameID or the login. Where an application
+  insists on an e-mail address, every user's login must be one.
+- Set a **Session Lifetime** per application: it is the only way to make an
+  application end a session after the Odoo account was locked or its password
+  changed (see `docs/security.md`).
+- After copying a production database (staging, test), create a new signing key
+  there and archive the copied one: the copy holds the production key.
 - Plan key rollover before the signing certificate expires (see `docs/security.md`).
 - Review *Settings → SAML Provider → Events*.
 
@@ -113,7 +132,9 @@ OASIS XML schemas and cross-checks signatures with `signxml`. The Odoo tests
 in `odoo_saml_provider/tests` play the service provider's part against a
 running Odoo.
 
-There is no CI yet; the checks above are run by hand. Running them on GitHub
+The Odoo tests need a database user and run in the official Odoo Docker images
+as well (`odoo:18.0`, `odoo:19.0`, `odoo:20.0`). There is no CI yet; the checks
+above are run by hand. Running them on GitHub
 Actions for every branch is planned — `docs/ci.md` describes the intended jobs
 and holds the draft workflow.
 

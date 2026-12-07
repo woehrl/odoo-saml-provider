@@ -19,6 +19,25 @@ A service provider (SP) is trusted only through its record in
   Authentication Requests* is set for the SP or globally. If a request is
   signed and the SP has certificates, the signature must verify.
 
+## Who a user is
+
+- **E-mail address.** The `emailAddress` NameID, the *E-mail* value of an
+  unspecified NameID and the *E-mail* attribute are the user's **login**, never
+  the e-mail of the contact. Users can edit the contact's e-mail themselves
+  (preferences, portal), so an application that identifies accounts by e-mail
+  would let one user sign in as another. A user whose login is not an e-mail
+  address has no e-mail attribute and is refused (`InvalidNameIDPolicy`) where
+  the NameID has to be one.
+- **Groups.** The groups attribute lists external IDs (`module.name`, e.g.
+  `base.group_system`) of the user's groups, implied groups included, sorted.
+  Display names are not offered: they are translated, so they depend on the
+  language a response is built in, and anybody who may edit groups can rename
+  them. A group without an external ID — typically one created in the user
+  interface — is left out; give it one under *Settings → Technical → External
+  Identifiers* (model `res.groups`).
+- **Who may sign in** is decided per application (internal users by default)
+  and checked for every response.
+
 ## XML handling
 
 - Documents with a `DOCTYPE` are refused; entities are never expanded and the
@@ -72,6 +91,29 @@ A service provider (SP) is trusted only through its record in
   URL *and* a registered signing certificate (its signed answer could not be
   verified otherwise). Applications that cannot be reached make the result a
   `PartialLogout`.
+- **Locked accounts and changed passwords.** Odoo ends the user's Odoo
+  sessions when the account is deactivated or the password changes, so no new
+  response is issued. A session an application already holds is *not* ended:
+  there is no back channel (SOAP logout is not implemented), and the browser of
+  that user is not here to carry a logout. Set a *Session Lifetime* per
+  application — it is sent as `SessionNotOnOrAfter` — to bound how long such a
+  session can live, and end sessions in the application itself where it matters.
+
+## Audit events
+
+Events record the IP address and user agent of every sign-in, refusal and
+logout. The daily cleanup deletes events older than
+`saml_idp.event_retention_days` (*Settings → Keep Events*, default 180 days;
+0 keeps them for good).
+
+## Copies of the database
+
+A copy of the production database (Odoo.sh staging, a restored backup) holds
+the production signing key and, through the *Public Base URL* setting, the
+production entity ID. Responses signed on the copy are valid at the
+applications connected to production. Create a new key on the copy, switch
+signing to it and archive the copied one before giving anybody access; the
+copy's sign-ins then fail at the production applications, as they should.
 
 ## Transport
 
@@ -88,5 +130,10 @@ A service provider (SP) is trusted only through its record in
 ## Not covered
 
 - Rate limiting: put the endpoints behind a reverse proxy or WAF if needed.
+  Without it, anybody can make a registered application's unsigned requests
+  pile up as pending sign-ins (kept for 15 minutes, deleted by the daily
+  cleanup) and as audit events; requiring signed requests closes that.
+- Second factors: the authentication context is always password-based, also
+  for users who signed in with Odoo's two-factor authentication.
 - Unsigned authentication requests can be replayed or forged by anyone; they
   only ever lead to a response for the user's own session at a registered ACS.
