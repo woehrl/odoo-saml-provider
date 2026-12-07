@@ -85,6 +85,11 @@ A service provider (SP) is trusted only through its record in
   are grouped by a separate random key kept in the Odoo session.
 - `ForceAuthn` ends the current Odoo session and sends the user through the
   login form again; only a login made after the request was received counts.
+  The session is ended only after the user confirms on a page that names the
+  application (a POST with Odoo's CSRF token): an unsigned AuthnRequest is
+  accepted from anybody unless the application or the IdP requires signed
+  requests, so a link alone must not log users out of Odoo. *Cancel* sends
+  the application an `AuthnFailed` response and keeps the session.
 - A logout started in Odoo is bound to the browser session that started it,
   so its continuation link cannot be used to log somebody else out.
 - An application takes part in single logout only if it has a Single Logout
