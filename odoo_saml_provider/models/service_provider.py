@@ -226,7 +226,7 @@ class SamlIdpServiceProvider(models.Model):
                 raise ValidationError(self.env._("The session lifetime cannot be negative."))
 
     @api.constrains("access_mode", "group_ids")
-    def _check_access(self):
+    def _check_access_groups(self):
         for sp in self:
             if sp.access_mode == "groups" and not sp.group_ids:
                 raise ValidationError(self.env._("Select at least one group that may sign in."))
