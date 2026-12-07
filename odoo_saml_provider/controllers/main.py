@@ -81,11 +81,18 @@ def _respond(action, continue_path):
         return request.redirect(action["url"], code=303, local=False)
     if kind == "continue":
         return request.redirect(f"{continue_path}?t={quote(action['token'], safe='')}", code=303)
-    if kind in ("login", "reauthenticate"):
-        if kind == "reauthenticate":
-            compat.session_logout(request.session)
+    if kind == "login":
         target = f"{continue_path}?t={quote(action['token'], safe='')}"
         return request.redirect("/web/login?redirect=" + quote(target, safe=""), code=303)
+    if kind == "reauthenticate":
+        # ForceAuthn for a signed-in user: ask before ending the session.
+        response = request.render("odoo_saml_provider.reauth_page", {
+            "action_url": continue_path,
+            "token": action["token"],
+            "sp_name": action["sp_name"],
+        })
+        response.headers.extend(_NO_STORE)
+        return response
     if kind == "done":
         if action.get("partial"):
             response = request.render("odoo_saml_provider.logout_page", {})
@@ -136,15 +143,22 @@ class SamlIdpController(http.Controller):
             return _error_page(exc)
         return _respond(action, SSO_CONTINUE)
 
-    @http.route(SSO_CONTINUE, type="http", auth="public", methods=["GET"])
-    def sso_continue(self, t=None, **kw):
+    @http.route(SSO_CONTINUE, type="http", auth="public", methods=["GET", "POST"])
+    def sso_continue(self, t=None, decision=None, **kw):
+        """GET: answer a parked request. POST: the user's answer to the
+        sign-in-again page (Odoo checks the CSRF token of every POST here)."""
         provider = _provider()
         try:
             _require_https(provider)
             user = _current_user()
-            action = provider._sso_continue(
-                t, user, _session_key(create=bool(user)), request.session.get(SESSION_AUTHN_INSTANT)
-            )
+            if request.httprequest.method == "POST":
+                action = provider._sso_reauthenticate(t, decision == "sign_in_again", user=user)
+                if action["action"] == "login" and request.session.uid:
+                    compat.session_logout(request.session)
+            else:
+                action = provider._sso_continue(
+                    t, user, _session_key(create=bool(user)), request.session.get(SESSION_AUTHN_INSTANT)
+                )
         except SAMLError as exc:
             return _error_page(exc)
         return _respond(action, SSO_CONTINUE)

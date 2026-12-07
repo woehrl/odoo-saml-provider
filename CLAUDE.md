@@ -35,6 +35,11 @@ Start with `README.md`, `docs/architecture.md` and `docs/security.md`.
   Flow tokens are stored as SHA-256 hashes; private keys are `base.group_system` only.
 - **Responses go only to registered ACS URLs** (exact match). Never deliver a
   message to a location taken from a request.
+- **Never end the Odoo session on a GET.** Anybody can send a browser to the
+  SSO endpoint with an unsigned `ForceAuthn` request; the session ends only on
+  the user's confirmation (POST with CSRF token, `reauth_page`). Found in the
+  security assessment of 2026-12-07 (the OIDC module had the same flaw with
+  `prompt=login`).
 
 ## Divergence Protocol
 

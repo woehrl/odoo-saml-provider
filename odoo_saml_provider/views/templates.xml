@@ -49,6 +49,46 @@
 </html>
     </template>
 
+    <!-- ForceAuthn for a signed-in user. Same-site form, so it carries the
+         Odoo CSRF token; only the POST ends the session. -->
+    <template id="reauth_page" name="SAML Sign In Again">&lt;!DOCTYPE html&gt;
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="robots" content="noindex"/>
+        <title>Sign in again?</title>
+        <style>
+            body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f7; color: #212529; }
+            main { max-width: 32rem; margin: 12vh auto; padding: 2rem; background: #fff; border-radius: .5rem;
+                   box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+            h1 { font-size: 1.25rem; margin: 0 0 1rem; }
+            p { margin: 0 0 .75rem; line-height: 1.5; }
+            .detail { color: #5f636f; }
+            .buttons { display: flex; gap: .5rem; margin-top: 1.5rem; }
+            button { flex: 1; padding: .6rem 1rem; font: inherit; border-radius: .375rem; cursor: pointer;
+                     border: 1px solid #714b67; background: #fff; color: #714b67; }
+            button.primary { background: #714b67; color: #fff; }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Sign in again?</h1>
+            <p><strong t-out="sp_name"/> asks you to sign in again.</p>
+            <p class="detail">Your current Odoo session will be ended for this.</p>
+            <form method="post" t-att-action="action_url">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="t" t-att-value="token"/>
+                <div class="buttons">
+                    <button type="submit" name="decision" value="sign_in_again" class="primary">Sign in again</button>
+                    <button type="submit" name="decision" value="cancel">Cancel</button>
+                </div>
+            </form>
+        </main>
+    </body>
+</html>
+    </template>
+
     <template id="logout_page" name="SAML Logout Result">&lt;!DOCTYPE html&gt;
 <html>
     <head>

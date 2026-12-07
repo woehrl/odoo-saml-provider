@@ -354,8 +354,9 @@ class SamlIdpProvider(models.AbstractModel):
                 pending.reauthenticated = True
             return {"action": "login", "token": token}
         if pending.force_authn and not self._authenticated_for(pending, session_stamp):
-            pending.reauthenticated = True
-            return {"action": "reauthenticate", "token": token}
+            # Ending the session is the user's decision (_sso_reauthenticate):
+            # anybody can send a browser here with an unsigned ForceAuthn request.
+            return {"action": "reauthenticate", "token": token, "sp_name": sp.name}
         authn_instant = self._authn_instant(session_stamp, user)
 
         if not sp._user_allowed(user):
@@ -376,6 +377,23 @@ class SamlIdpProvider(models.AbstractModel):
         self.env["saml_idp.event"]._log("sso", None, sp=sp, user=user)
         pending.unlink()
         return action
+
+    @api.model
+    def _sso_reauthenticate(self, token, confirmed, user=None):
+        """The user's answer to the sign-in-again page of a ForceAuthn request.
+
+        Confirmed: the caller ends the Odoo session and sends the browser to
+        the login form. Declined: the SP gets an AuthnFailed response.
+        """
+        pending = self.env["saml_idp.pending"]._find(token)
+        if not pending:
+            raise SAMLRequestError("This sign-in request has expired. Please start again from the application.")
+        if not confirmed:
+            return self._sso_fail(pending, SAMLRequestError(
+                "The user did not sign in again", status=c.STATUS_RESPONDER, sub_status=c.SUB_AUTHN_FAILED,
+            ), user=user)
+        pending.reauthenticated = True
+        return {"action": "login", "token": token}
 
     @api.model
     def _sso_fail(self, pending, error, user=None, event="sso_error"):
