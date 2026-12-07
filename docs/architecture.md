@@ -47,7 +47,7 @@ All models are accessible to `base.group_system` only; the controllers use `sudo
 
 System parameters: `saml_idp.base_url`, `saml_idp.entity_id`,
 `saml_idp.allow_http`, `saml_idp.want_authn_requests_signed`,
-`saml_idp.clock_skew`.
+`saml_idp.clock_skew`, `saml_idp.event_retention_days`.
 
 ## Single sign-on
 
