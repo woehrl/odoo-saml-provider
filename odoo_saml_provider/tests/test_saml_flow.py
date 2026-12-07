@@ -17,6 +17,7 @@ from odoo.tools import mute_logger
 
 from .. import compat
 from ..models.provider import PARAM_ALLOW_HTTP, PARAM_BASE_URL, PARAM_WANT_SIGNED, SESSION_AUTHN_INSTANT
+from ..models.session import PARAM_EVENT_RETENTION
 from ..samlcore import bindings, dsig, keys, messages, xmlutil
 from ..samlcore import constants as c
 from ..samlcore.errors import SAMLRequestError

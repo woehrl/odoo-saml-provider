@@ -339,6 +339,10 @@
                                  help="Tolerated clock difference to service providers in seconds (default 120).">
                             <field name="saml_idp_clock_skew"/>
                         </setting>
+                        <setting id="saml_idp_event_retention" string="Keep Events"
+                                 help="Days after which audit events are deleted. 0 keeps them for good.">
+                            <field name="saml_idp_event_retention_days"/>
+                        </setting>
                         <setting id="saml_idp_allow_http" string="Allow Plain HTTP"
                                  help="For local development only. Never enable this in production.">
                             <field name="saml_idp_allow_http"/>
