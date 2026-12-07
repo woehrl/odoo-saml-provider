@@ -7,10 +7,11 @@ sessions, access rules, records and the multi-request flows.
 
 import time
 from datetime import timedelta
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 from lxml import html
 
+from odoo import http
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import HttpCase, new_test_user, tagged
 from odoo.tools import mute_logger
@@ -285,18 +286,66 @@ class TestSamlIdp(HttpCase):
         self.assertEqual(root.get("InResponseTo"), request_id)
         self._assert_error_page(self.url_open(continue_path, allow_redirects=False))
 
+    def _assert_reauth_page(self, response):
+        self.assertEqual(response.status_code, 200, response.text[:500])
+        self.assertIn("no-store", response.headers.get("Cache-Control", ""))
+        self.assertIn("Sign in again?", response.text)
+        self.assertIn(self.sp.name, response.text)
+
+    def _answer_reauth_page(self, continue_path, decision, csrf=True):
+        data = {"t": parse_qs(urlsplit(continue_path).query)["t"][0], "decision": decision}
+        if csrf:
+            # Odoo 20 has HttpCase.csrf_token(); before that the token comes from http.Request.
+            data["csrf_token"] = self.csrf_token() if hasattr(self, "csrf_token") else http.Request.csrf_token(self)
+        return self.url_open("/saml/idp/sso/continue", data=data, allow_redirects=False)
+
+    def _force_authn_continue_path(self):
+        _request_id, xml = self._authn_request(extra_attributes=' ForceAuthn="true"')
+        return self._local(self._send_redirect("/saml/idp/sso", "SAMLRequest", xml))
+
     def test_sso_force_authn(self):
         self.authenticate("saml_user", "saml_user_pw1")
-        _request_id, xml = self._authn_request(extra_attributes=' ForceAuthn="true"')
-        continue_path = self._local(self._send_redirect("/saml/idp/sso", "SAMLRequest", xml))
-        to_login = self.url_open(continue_path, allow_redirects=False)
-        self.assertTrue(self._local(to_login).startswith("/web/login?"))
-        # The existing session was ended, so the same browser is anonymous now.
+        continue_path = self._force_authn_continue_path()
+        # A link alone (anybody can send an unsigned ForceAuthn request) only
+        # asks; the session is still there when the page is opened again.
+        self._assert_reauth_page(self.url_open(continue_path, allow_redirects=False))
+        self._assert_reauth_page(self.url_open(continue_path, allow_redirects=False))
+        to_login = self._answer_reauth_page(continue_path, "sign_in_again")
+        self.assertEqual(self._local(to_login), "/web/login?redirect=" + quote(continue_path, safe=""))
+        # The session was ended on the user's answer, so the same browser is anonymous now.
         again = self.url_open(continue_path, allow_redirects=False)
         self.assertTrue(self._local(again).startswith("/web/login?"))
         self.authenticate("saml_user", "saml_user_pw1")
         _action, _fields, root = self._saml_response(self.url_open(continue_path, allow_redirects=False))
         self.assertEqual(self._status(root), [c.STATUS_SUCCESS])
+
+    def test_sso_force_authn_declined(self):
+        self.authenticate("saml_user", "saml_user_pw1")
+        continue_path = self._force_authn_continue_path()
+        self._assert_reauth_page(self.url_open(continue_path, allow_redirects=False))
+        action, _fields, root = self._saml_response(self._answer_reauth_page(continue_path, "cancel"))
+        self.assertEqual(action, SP_ACS)
+        self.assertEqual(self._status(root), [c.STATUS_RESPONDER, c.SUB_AUTHN_FAILED])
+        self.assertIsNone(root.find("saml:Assertion", NS))
+        # The session survived, and the request is used up.
+        self.assertEqual(self.url_open("/odoo", allow_redirects=False).status_code, 200)
+        self._assert_error_page(self.url_open(continue_path, allow_redirects=False))
+
+    def test_sso_force_authn_answer_needs_the_csrf_token(self):
+        self.authenticate("saml_user", "saml_user_pw1")
+        continue_path = self._force_authn_continue_path()
+        with mute_logger("odoo.http"):
+            response = self._answer_reauth_page(continue_path, "sign_in_again", csrf=False)
+        self.assertEqual(response.status_code, 400)
+        self._assert_reauth_page(self.url_open(continue_path, allow_redirects=False))
+
+    def test_sso_force_authn_without_login_stamp(self):
+        # A session from before the module recorded login times: the page does
+        # not count as the one re-login such a request can ask for.
+        self.authenticate("saml_user", "saml_user_pw1")
+        continue_path = self._force_authn_continue_path()
+        self._assert_reauth_page(self.url_open(continue_path, allow_redirects=False))
+        self._assert_reauth_page(self.url_open(continue_path, allow_redirects=False))
 
     def test_sso_force_authn_needs_a_login_after_the_request(self):
         _request_id, xml = self._authn_request(extra_attributes=' ForceAuthn="true"')
@@ -307,7 +356,7 @@ class TestSamlIdp(HttpCase):
         # Second browser, signed in an hour ago, opens the same link: no shortcut.
         stale = {SESSION_AUTHN_INSTANT: int(time.time()) - 3600}
         self.authenticate("saml_user", "saml_user_pw1", session_extra=stale)
-        self.assertTrue(self._local(self.url_open(continue_path, allow_redirects=False)).startswith("/web/login?"))
+        self._assert_reauth_page(self.url_open(continue_path, allow_redirects=False))
         # A login made after the request is accepted.
         fresh = {SESSION_AUTHN_INSTANT: int(time.time()) + 1}
         self.authenticate("saml_user", "saml_user_pw1", session_extra=fresh)
