@@ -149,7 +149,9 @@ class TestSamlIdp(HttpCase):
     def _assert_error_page(self, response, status=400):
         self.assertEqual(response.status_code, status, response.text[:500])
         self.assertIn("could not be processed", response.text)
-        self.assertNotIn("SAMLResponse", response.text)
+        # Nothing is delivered anywhere: the page has no form. (Its text may
+        # well name a parameter such as SAMLResponse.)
+        self.assertFalse(html.fromstring(response.text).forms)
 
     # ------------------------------------------------------------------
     # Metadata
