@@ -6,7 +6,7 @@ Start with `README.md`, `docs/architecture.md` and `docs/security.md`.
 
 ## Current State
 
-- **Runs on Odoo 18, 19 and 20** (2026-12-07): installs without warnings, 30
+- **Runs on Odoo 18, 19 and 20** (2026-12-07): installs without warnings, 33
   Odoo tests pass on each, in the official Docker images. The first run found
   one defect no review had: a constraint named `_check_access` replaced Odoo's
   own access check, so only the superuser could use service providers.
