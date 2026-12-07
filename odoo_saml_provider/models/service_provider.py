@@ -484,7 +484,9 @@ class SamlIdpAttribute(models.Model):
             return sorted({xmlid for xmlids in groups._get_external_ids().values() for xmlid in xmlids})
         if source == "email":
             return [login_address(user)]
-        return [user[source]]  # login, name, lang, tz
+        if source in ("login", "name", "lang", "tz"):
+            return [user[source]]
+        return []  # a source that is no longer offered (line saved by an older version)
 
 
 class SamlIdpNameId(models.Model):

@@ -6,11 +6,17 @@ Start with `README.md`, `docs/architecture.md` and `docs/security.md`.
 
 ## Current State
 
-- **The Odoo layer has never been executed.** Models, controllers, views,
-  access files and `odoo_saml_provider/tests/` were written and reviewed
-  against the Odoo 18/19/20 sources only. `security/ir.access.csv` on `20.0`
-  was not even reviewed. The first real install and test run on each series is
-  the next step; expect fixes. Remove this section once all three are green.
+- **Runs on Odoo 18, 19 and 20** (2026-12-07): installs without warnings, 30
+  Odoo tests pass on each, in the official Docker images. The first run found
+  one defect no review had: a constraint named `_check_access` replaced Odoo's
+  own access check, so only the superuser could use service providers.
+- **Checked against a foreign implementation**: pysaml2 7.5 with xmlsec1 as
+  service provider against Odoo 19 (metadata both ways, signed responses over
+  both bindings, encrypted assertion, single logout). Views opened in a browser
+  on Odoo 19. Not part of the repository; repeat it after changes to messages,
+  signatures or encryption.
+- **Not yet connected to a real application**, and not installed on a
+  production database.
 - **The protocol core is verified**: `pytest` (111 tests), ruff, bandit and
   pip-audit pass.
 - **No CI yet, on purpose.** Do not add `.github/workflows/` unless asked;
@@ -84,3 +90,14 @@ Codify lint exceptions in `pyproject.toml` with a comment, not inline.
   `saml_idp.base_url`, never from the Host header.
 - Booleans stored as system parameters default to off (Odoo deletes a
   parameter when it is set to False).
+- **Method names on models**: Odoo's `BaseModel` owns names such as
+  `_check_access`, `_check_field_access`, `_check_company`. A method of ours
+  with such a name silently replaces Odoo's. Name constraints after what they
+  check (`_check_access_groups`).
+- **Tests run as superuser** unless they say otherwise, which skips access
+  rights and the access check methods. Whatever an administrator does in the
+  user interface needs a test with `with_user()` (see
+  `test_models_are_for_administrators_only`, `test_views_load_for_an_administrator`).
+- **E-mail means login.** `login_address()` is the only source of a user's
+  e-mail address; never read `user.email` or the partner for it. Groups leave
+  the module as external IDs only.
