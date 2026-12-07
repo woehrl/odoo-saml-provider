@@ -12,7 +12,7 @@ other than `proxy_mode = True` behind a TLS-terminating reverse proxy.
 **Tested, not yet used in production.** As of 2026-12-07:
 
 - The module installs on Odoo 18, 19 and 20 and its test suite passes there
-  (30 tests each, including the administration views and access rights).
+  (33 tests each, including the administration views and access rights).
 - The protocol core has its own suite (111 tests, see *Development*).
 - An independent service provider — pysaml2 7.5 with the xmlsec1 binary —
   accepted the metadata, the signed responses and assertions over both
@@ -139,6 +139,12 @@ Actions for every branch is planned — `docs/ci.md` describes the intended jobs
 and holds the draft workflow.
 
 Further reading: `docs/architecture.md`, `docs/security.md`, `docs/ci.md`.
+
+## Support
+
+If this module is useful to you, you can support its development:
+
+[![Donate](https://img.shields.io/badge/Donate-PayPal-blue.svg)](https://www.paypal.me/FWoehrl)
 
 ## License
 
