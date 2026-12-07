@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from lxml import html
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import HttpCase, new_test_user, tagged
 from odoo.tools import mute_logger
 
@@ -673,3 +673,96 @@ class TestSamlIdp(HttpCase):
         self.env["saml_idp.flow.mixin"]._gc_expired()
         self.assertFalse(self.env["saml_idp.pending"].search([]))
         self.assertFalse(self.env["saml_idp.session"].search([]))
+
+    def test_old_events_are_deleted(self):
+        Event = self.env["saml_idp.event"]
+        Parameter = self.env["ir.config_parameter"].sudo()
+
+        def old_event(days):
+            event = Event._log("sso", "old")
+            event.flush_recordset()
+            self.env.cr.execute(
+                "UPDATE saml_idp_event SET create_date = now() at time zone 'utc' - make_interval(days => %s) "
+                "WHERE id = %s", [days, event.id],
+            )
+            event.invalidate_recordset()
+            return event
+
+        # Without a setting, events are kept for 180 days.
+        Parameter.search([("key", "=", PARAM_EVENT_RETENTION)]).unlink()
+        self.assertEqual(Event._retention_days(), 180)
+        recent, expired = old_event(170), old_event(190)
+        Event._gc_events()
+        self.assertTrue(recent.exists())
+        self.assertFalse(expired.exists())
+
+        compat.set_param_str(self.env, PARAM_EVENT_RETENTION, "30")
+        Event._gc_events()
+        self.assertFalse(recent.exists())
+
+        # 0 keeps everything; nonsense falls back to the default.
+        compat.set_param_str(self.env, PARAM_EVENT_RETENTION, "0")
+        ancient = old_event(4000)
+        Event._gc_events()
+        self.assertTrue(ancient.exists())
+        for value in ("-5", "soon"):
+            compat.set_param_str(self.env, PARAM_EVENT_RETENTION, value)
+            self.assertEqual(Event._retention_days(), 180)
+
+    # ------------------------------------------------------------------
+    # Administration
+    # ------------------------------------------------------------------
+    def test_models_are_for_administrators_only(self):
+        """The tests above run as superuser; this is what the access file grants."""
+        admin = new_test_user(self.env, login="saml_admin", groups="base.group_system")
+        models = [
+            "saml_idp.service_provider", "saml_idp.acs", "saml_idp.attribute", "saml_idp.name_id", "saml_idp.key",
+            "saml_idp.session", "saml_idp.pending", "saml_idp.logout", "saml_idp.event",
+        ]
+        for model in models:
+            self.env[model].with_user(admin).search([], limit=1).read()
+            with self.assertRaises(AccessError, msg=model):
+                self.env[model].with_user(self.user).search([], limit=1)
+        sp = self.env["saml_idp.service_provider"].with_user(admin).create({
+            "name": "By hand", "entity_id": "https://hand.example.com/sp",
+            "acs_ids": [(0, 0, {"url": "https://hand.example.com/acs", "is_default": True})],
+        })
+        sp.write({"access_mode": "all"})
+        key = self.env["saml_idp.key"].with_user(admin).create({"name": "Second key"})
+        self.assertTrue(key.fingerprint)
+        key.unlink()
+        sp.unlink()
+        wizard = self.env["saml_idp.metadata.import"].with_user(admin).create({"metadata_xml": "<html/>"})
+        with self.assertRaises(UserError):
+            wizard.action_import()
+        with self.assertRaises(AccessError):
+            self.env["saml_idp.metadata.import"].with_user(self.user).create({"metadata_xml": "<html/>"})
+
+    def test_views_load_for_an_administrator(self):
+        admin = new_test_user(self.env, login="saml_admin2", groups="base.group_system")
+        for xmlid in (
+            "action_saml_idp_service_provider", "action_saml_idp_key", "action_saml_idp_session",
+            "action_saml_idp_event", "action_saml_idp_metadata_import",
+        ):
+            action = self.env.ref(f"odoo_saml_provider.{xmlid}")
+            modes = [(False, mode) for mode in action.view_mode.split(",")] + [(False, "search")]
+            views = self.env[action.res_model].with_user(admin).get_views(modes)
+            self.assertTrue(views["views"], xmlid)
+        self.assertTrue(self.env["saml_idp.service_provider"].with_user(admin).get_views([(False, "form")])["views"])
+        self.assertTrue(self.env["saml_idp.key"].with_user(admin).get_views([(False, "form")])["views"])
+
+        # The settings page: every field of the module is there and saving works.
+        Settings = self.env["res.config.settings"].with_user(admin)
+        arch = Settings.get_views([(False, "form")])["views"]["form"]["arch"]
+        for field in ("saml_idp_base_url", "saml_idp_entity_id", "saml_idp_want_authn_requests_signed",
+                      "saml_idp_clock_skew", "saml_idp_event_retention_days", "saml_idp_allow_http"):
+            self.assertIn(f'name="{field}"', arch)
+        settings = Settings.create({})
+        self.assertEqual(settings.saml_idp_event_retention_days, 180)
+        settings.write({"saml_idp_event_retention_days": 0, "saml_idp_clock_skew": 60})
+        settings.execute()
+        self.assertEqual(self.env["saml_idp.event"]._retention_days(), 0)
+        self.assertEqual(self.provider._config().clock_skew, 60)
+        self.assertEqual(Settings.create({}).saml_idp_event_retention_days, 0)
+        with self.assertRaises(ValidationError):
+            Settings.create({"saml_idp_base_url": "ftp://odoo.example.com"}).execute()
