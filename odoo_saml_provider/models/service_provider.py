@@ -1,6 +1,6 @@
 from urllib.parse import urlsplit
 
-from odoo import api, fields, models
+from odoo import api, fields, models, tools
 from odoo.exceptions import UserError, ValidationError
 
 from .. import compat
@@ -18,7 +18,7 @@ SUPPORTED_NAME_ID_FORMATS = tuple(value for value, _label in NAME_ID_FORMATS)
 
 ATTRIBUTE_SOURCES = [
     ("login", "Login"),
-    ("email", "E-mail"),
+    ("email", "E-mail (the login, when it is an address)"),
     ("name", "Full name"),
     ("user_id", "User ID"),
     ("lang", "Language"),
@@ -30,6 +30,18 @@ ATTRIBUTE_SOURCES = [
     ("group_xmlids", "Group external IDs (multi-valued)"),
     ("static", "Fixed value"),
 ]
+
+
+def login_address(user):
+    """The user's login when it is an e-mail address, else an empty string.
+
+    This is what the module states as a user's e-mail address. It is never
+    the e-mail of the contact: users can edit that field themselves, and an
+    application that identifies accounts by e-mail would let one user sign in
+    as another.
+    """
+    login = user.sudo().login or ""
+    return login if tools.email_normalize(login) else ""
 
 
 def endpoint_problem(url):
@@ -136,8 +148,11 @@ class SamlIdpServiceProvider(models.Model):
         help="Answer requests for a different NameID format with InvalidNameIDPolicy instead of honouring them.",
     )
     name_id_source = fields.Selection(
-        [("login", "Login"), ("email", "E-mail"), ("user_id", "User ID")], string="Unspecified NameID Value",
-        default="login", required=True, help="What an 'unspecified' NameID contains.",
+        [("login", "Login"), ("email", "E-mail (the login, when it is an address)"), ("user_id", "User ID")],
+        string="Unspecified NameID Value", default="login", required=True,
+        help="What an 'unspecified' NameID contains. The e-mail address is the login, never the "
+        "e-mail of the contact, which users can change themselves; a user whose login is no "
+        "address cannot sign in with it.",
     )
     attribute_ids = fields.One2many("saml_idp.attribute", "sp_id", string="Attributes", copy=True)
 
@@ -298,7 +313,7 @@ class SamlIdpServiceProvider(models.Model):
 
     def _unspecified_name_id(self, user):
         if self.name_id_source == "email":
-            return user.email or ""
+            return login_address(user)
         if self.name_id_source == "user_id":
             return str(user.id)
         return user.login or ""
@@ -311,7 +326,7 @@ class SamlIdpServiceProvider(models.Model):
         """
         self.ensure_one()
         if name_id_format == c.NAMEID_EMAIL:
-            value = user.email
+            value = login_address(user)
         elif name_id_format == c.NAMEID_PERSISTENT:
             value = self.env["saml_idp.name_id"]._value_for(user, self, create=create)
         elif name_id_format == c.NAMEID_TRANSIENT:
@@ -465,7 +480,9 @@ class SamlIdpAttribute(models.Model):
         if source == "group_xmlids":
             groups = compat.user_groups(user).sorted("id")
             return [xmlid for xmlid in groups.get_external_id().values() if xmlid]
-        return [user[source]]  # login, email, name, lang, tz
+        if source == "email":
+            return [login_address(user)]
+        return [user[source]]  # login, name, lang, tz
 
 
 class SamlIdpNameId(models.Model):

@@ -78,6 +78,11 @@ class TestSamlIdp(HttpCase):
             env, login="saml_portal", password="saml_portal_pw1", groups="base.group_portal",
             name="Portal User", email="portal@example.com",
         )
+        # Login is an e-mail address; the contact carries a different one.
+        cls.mail_user = new_test_user(
+            env, login="mia@example.com", password="mia@example.com_pw1", groups="base.group_user",
+            name="Mia Mail", email="mia.private@example.org",
+        )
 
     # ------------------------------------------------------------------
     # Helpers: the service provider's side of the conversation
@@ -237,7 +242,8 @@ class TestSamlIdp(HttpCase):
             a.get("Name"): [v.text for v in a.findall("saml:AttributeValue", NS)]
             for a in assertion.findall("saml:AttributeStatement/saml:Attribute", NS)
         }
-        self.assertEqual(attributes["email"], ["sam@example.com"])
+        # The login "saml_user" is no e-mail address, and the contact's e-mail is never used.
+        self.assertNotIn("email", attributes)
         self.assertEqual(attributes["displayName"], ["Sam L. User"])
         self.assertEqual(attributes["tenant"], ["acme"])
         self.assertIn("base.group_user", attributes["groups"])
@@ -377,9 +383,9 @@ class TestSamlIdp(HttpCase):
 
     def test_name_id_formats(self):
         policy = '<samlp:NameIDPolicy Format="%s" AllowCreate="true"/>'
-        _id, final = self._sso(self.user, children=policy % c.NAMEID_EMAIL)
+        _id, final = self._sso(self.mail_user, children=policy % c.NAMEID_EMAIL)
         name_id = self._saml_response(final)[2].find(".//saml:NameID", NS)
-        self.assertEqual((name_id.text, name_id.get("Format")), ("sam@example.com", c.NAMEID_EMAIL))
+        self.assertEqual((name_id.text, name_id.get("Format")), ("mia@example.com", c.NAMEID_EMAIL))
 
         values = []
         for _round in range(2):
@@ -405,13 +411,39 @@ class TestSamlIdp(HttpCase):
             self.sp._negotiate_name_id_format(c.NAMEID_EMAIL)
         self.assertEqual(self.sp._negotiate_name_id_format(None), c.NAMEID_UNSPECIFIED)
 
+    def test_email_is_the_login(self):
+        """Users can edit their contact's e-mail, so it must never identify them."""
+        def answer(user, **request_kwargs):
+            _id, final = self._sso(user, **request_kwargs)
+            root = self._saml_response(final)[2]
+            attributes = {
+                a.get("Name"): [v.text for v in a.findall("saml:AttributeValue", NS)]
+                for a in root.findall(".//saml:Attribute", NS)
+            }
+            return root, attributes
+
+        policy = f'<samlp:NameIDPolicy Format="{c.NAMEID_EMAIL}"/>'
+        self.sp.name_id_source = "email"
+        # The user points the contact's e-mail at somebody else's address.
+        self.mail_user.partner_id.email = "sam@example.com"
+        for request_kwargs in ({}, {"children": policy}):
+            root, attributes = answer(self.mail_user, **request_kwargs)
+            self.assertEqual(root.findtext(".//saml:NameID", namespaces=NS), "mia@example.com")
+            self.assertEqual(attributes["email"], ["mia@example.com"])
+
+        # A login that is no address: no e-mail attribute, and no e-mail NameID.
+        for request_kwargs in ({}, {"children": policy}):
+            root, attributes = answer(self.user, **request_kwargs)
+            self.assertEqual(self._status(root), [c.STATUS_RESPONDER, c.SUB_INVALID_NAMEID_POLICY])
+            self.assertIsNone(root.find(".//saml:NameID", NS))
+
     def test_encrypted_assertion(self):
         self.sp.write({"encryption_certificate": self.sp_cert_pem, "encrypt_assertion": True})
         _id, final = self._sso(self.user)
         _action, fields, root = self._saml_response(final)
         self.assertIsNone(root.find("saml:Assertion", NS))
         self.assertIsNotNone(root.find("saml:EncryptedAssertion", NS))
-        self.assertNotIn(b"sam@example.com", bindings.post_decode(fields["SAMLResponse"]))
+        self.assertNotIn(b"Sam L. User", bindings.post_decode(fields["SAMLResponse"]))
         with self.assertRaises(ValidationError):
             self.sp2.encrypt_assertion = True
 
