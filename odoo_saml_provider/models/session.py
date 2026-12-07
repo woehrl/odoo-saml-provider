@@ -5,8 +5,14 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.http import request
 
+from .. import compat
+
 # How long a half-finished sign-in or logout may take (login form, 2FA, SP round trips).
 FLOW_TTL = timedelta(minutes=15)
+
+# Audit events older than this many days are deleted; 0 keeps them for good.
+PARAM_EVENT_RETENTION = "saml_idp.event_retention_days"
+DEFAULT_EVENT_RETENTION_DAYS = 180
 
 
 def _hash(token):
@@ -174,3 +180,26 @@ class SamlIdpEvent(models.Model):
         except RuntimeError:
             pass  # not in an HTTP request (cron, shell, tests)
         return self.sudo().create(values)
+
+    @api.model
+    def _retention_days(self):
+        """Days an event is kept. 0 keeps events for good; a missing, negative
+        or unreadable setting means the default."""
+        try:
+            days = int(compat.param_str(self.env, PARAM_EVENT_RETENTION, ""))
+        except (TypeError, ValueError):
+            return DEFAULT_EVENT_RETENTION_DAYS
+        return days if days >= 0 else DEFAULT_EVENT_RETENTION_DAYS
+
+    @api.autovacuum
+    def _gc_events(self):
+        # Events hold IP addresses and user agents: personal data that must
+        # not pile up for ever, in a table every refused request adds to.
+        days = self._retention_days()
+        if not days:
+            return
+        self.flush_model()
+        self.env.cr.execute(
+            "DELETE FROM saml_idp_event WHERE create_date < %s", [fields.Datetime.now() - timedelta(days=days)]
+        )
+        self.invalidate_model()
