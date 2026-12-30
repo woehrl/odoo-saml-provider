@@ -24,6 +24,8 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 # Odoo module loading imports models/controllers for their registration side effect
 "__init__.py" = ["F401"]
+# compat.py passes names on that moved between Odoo series
+"odoo_saml_provider/compat.py" = ["F401"]
 # Odoo manifests are a bare dict literal by convention
 "__manifest__.py" = ["B018"]
 # Test fixtures use hardcoded secrets and asserts by design
