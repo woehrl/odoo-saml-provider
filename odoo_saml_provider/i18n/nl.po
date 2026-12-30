@@ -1,0 +1,1769 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* odoo_saml_provider
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 18:00+0000\n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid ""
+"-----BEGIN CERTIFICATE-----\n"
+"…\n"
+"-----END CERTIFICATE-----"
+msgstr ""
+"-----BEGIN CERTIFICATE-----\n"
+"…\n"
+"-----END CERTIFICATE-----"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "A certificate was given without its private key."
+msgstr "Er is een certificaat opgegeven zonder de bijbehorende privésleutel."
+
+#. module: odoo_saml_provider
+#: model:ir.model.constraint,message:odoo_saml_provider.constraint_saml_idp_service_provider_entity_id_uniq
+msgid "A service provider with this entity ID already exists."
+msgstr "Er bestaat al een serviceprovider met deze Entity ID."
+
+#. module: odoo_saml_provider
+#: model:ir.model.constraint,message:odoo_saml_provider.constraint_saml_idp_name_id_user_sp_uniq
+msgid "A user has one persistent identifier per application."
+msgstr "Een gebruiker heeft één persistente identificatie per toepassing."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "ACS URL %(url)s %(problem)s."
+msgstr "ACS URL %(url)s: %(problem)s."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__data_encryption_algorithm__http://www_w3_org/2001/04/xmlenc#aes128-cbc
+msgid "AES-128-CBC (legacy)"
+msgstr "AES-128-CBC (verouderd)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__data_encryption_algorithm__http://www_w3_org/2009/xmlenc11#aes128-gcm
+msgid "AES-128-GCM"
+msgstr "AES-128-GCM"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__data_encryption_algorithm__http://www_w3_org/2001/04/xmlenc#aes256-cbc
+msgid "AES-256-CBC (legacy)"
+msgstr "AES-256-CBC (verouderd)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__data_encryption_algorithm__http://www_w3_org/2009/xmlenc11#aes256-gcm
+msgid "AES-256-GCM"
+msgstr "AES-256-GCM"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__allow_sha1
+msgid "Accept SHA-1 Signatures"
+msgstr "SHA-1-handtekeningen accepteren"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__allow_sha1
+msgid ""
+"Accept request signatures made with SHA-1. Only for legacy applications that"
+" cannot do better."
+msgstr ""
+"Handtekeningen van verzoeken accepteren die met SHA-1 zijn gemaakt. Alleen"
+" voor verouderde toepassingen die niet beter kunnen."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__acs_url
+msgid "Acs Url"
+msgstr "ACS URL"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__active
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__active
+msgid "Active"
+msgstr "Actief"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__access_mode__all
+msgid "All users, including portal"
+msgstr "Alle gebruikers, inclusief portaal"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__allow_idp_initiated
+msgid "Allow IdP-Initiated Sign-In"
+msgstr "Door IdP gestarte aanmelding toestaan"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_allow_http
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Allow Plain HTTP"
+msgstr "Onversleuteld HTTP toestaan"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__allow_idp_initiated
+msgid ""
+"Allow starting a sign-in from Odoo without a request from the application"
+" (unsolicited response)."
+msgstr ""
+"Toestaan dat een aanmelding vanuit Odoo wordt gestart zonder verzoek van de"
+" toepassing (ongevraagde respons)."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__group_ids
+msgid "Allowed Groups"
+msgstr "Toegestane groepen"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "An archived key cannot be used for signing."
+msgstr "Een gearchiveerde sleutel kan niet voor ondertekening worden gebruikt."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__name_id_format_strict
+msgid ""
+"Answer requests for a different NameID format with InvalidNameIDPolicy"
+" instead of honouring them."
+msgstr ""
+"Verzoeken om een ander NameID-formaat beantwoorden met InvalidNameIDPolicy"
+" in plaats van ze te honoreren."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Application Signing Certificates"
+msgstr "Ondertekeningscertificaten van de toepassing"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Applies to every service provider and is announced in the metadata."
+msgstr "Geldt voor elke serviceprovider en wordt in de metadata aangekondigd."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_search
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__acs_ids
+msgid "Assertion Consumer Services"
+msgstr "Assertion Consumer Services"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Assertion Encryption"
+msgstr "Versleuteling van asserties"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__assertion_lifetime
+msgid "Assertion Lifetime (seconds)"
+msgstr "Levensduur assertie (seconden)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__partial
+msgid "At least one application could not be logged out."
+msgstr "Bij ten minste één toepassing kon niet worden afgemeld."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.logout_page
+msgid ""
+"At least one application did not confirm the logout and may still be signed"
+" in.\n"
+"               Close your browser to end those sessions."
+msgstr ""
+"Minstens één applicatie heeft het afmelden niet bevestigd; mogelijk ben je"
+" daar nog aangemeld. Sluit je browser om deze sessies te beëindigen."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__attribute_ids
+msgid "Attributes"
+msgstr "Attributen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_event_retention_days
+msgid ""
+"Audit events older than this are deleted by the daily cleanup. 0 keeps them"
+" for good."
+msgstr ""
+"Auditgebeurtenissen die ouder zijn dan dit aantal dagen worden bij de"
+" dagelijkse opschoning verwijderd. Met 0 blijven ze permanent bewaard."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__authn_context
+msgid "Authn Context"
+msgstr "Authenticatiecontext"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.logout_page
+msgid "Back to the login page"
+msgstr "Terug naar de aanmeldpagina"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__name_format__urn:oasis:names:tc:saml:2_0:attrname-format:basic
+msgid "Basic"
+msgstr "Basic"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__session_key
+msgid "Browser session a logout started in Odoo belongs to."
+msgstr "Browsersessie waartoe een in Odoo gestarte afmelding behoort."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "Cancel"
+msgstr "Annuleren"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid "Certificate"
+msgstr "Certificaat"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__certificate_pem
+msgid "Certificate (PEM)"
+msgstr "Certificaat (PEM)"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Clock Skew"
+msgstr "Klokafwijking"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_clock_skew
+msgid "Clock Skew (seconds)"
+msgstr "Klokafwijking (seconden)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__company_id
+msgid "Company ID"
+msgstr "Bedrijfs-ID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__company
+msgid "Company name"
+msgstr "Bedrijfsnaam"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configuratie-instellingen"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.actions.act_window,help:odoo_saml_provider.action_saml_idp_service_provider
+msgid "Connect an application"
+msgstr "Een toepassing koppelen"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.post_form
+msgid "Continue"
+msgstr "Doorgaan"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__create_uid
+msgid "Created by"
+msgstr "Aangemaakt door"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__create_date
+msgid "Created on"
+msgstr "Aangemaakt op"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__current_sp_id
+msgid "Current Sp"
+msgstr "Huidige SP"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__data_encryption_algorithm
+msgid "Data Encryption Algorithm"
+msgstr "Algoritme voor gegevensversleuteling"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Days after which audit events are deleted. 0 keeps them for good."
+msgstr ""
+"Aantal dagen waarna auditgebeurtenissen worden verwijderd. Met 0 blijven ze"
+" permanent bewaard."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__is_default
+msgid "Default"
+msgstr "Standaard"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__default_relay_state
+msgid "Default Relay State"
+msgstr "Standaard RelayState"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__description
+msgid "Description"
+msgstr "Omschrijving"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__digest_algorithm
+msgid "Digest Algorithm"
+msgstr "Digest-algoritme"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+msgid "Discard"
+msgstr "Negeren"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__display_name
+msgid "Display Name"
+msgstr "Schermnaam"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_logout__state__done
+msgid "Done"
+msgstr "Voltooid"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__email
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_source__email
+msgid "E-mail (the login, when it is an address)"
+msgstr "E-mail (de login, als dat een adres is)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_format__urn:oasis:names:tc:saml:1_1:nameid-format:emailaddress
+msgid "E-mail address"
+msgstr "E-mailadres"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Each assertion consumer service needs its own index."
+msgstr "Elke Assertion Consumer Service heeft een eigen index nodig."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__encrypt_assertion
+msgid "Encrypt Assertion"
+msgstr "Assertie versleutelen"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Encrypting assertions needs the application's encryption certificate."
+msgstr ""
+"Voor het versleutelen van asserties is het versleutelingscertificaat van de"
+" toepassing nodig."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__encryption_certificate
+msgid "Encryption Certificate"
+msgstr "Versleutelingscertificaat"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Endpoints"
+msgstr "Endpoints"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_entity_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__entity_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__entity_id
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Entity ID"
+msgstr "Entity ID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__event_type
+msgid "Event Type"
+msgstr "Gebeurtenistype"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_event
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_event
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_list
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_search
+msgid "Events"
+msgstr "Gebeurtenissen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__expired
+msgid "Expired"
+msgstr "Verlopen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_flow_mixin__expires_at
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__expires_at
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__expires_at
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__expires_at
+msgid "Expires At"
+msgstr "Verloopt op"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__static_value
+msgid "Fixed Value"
+msgstr "Vaste waarde"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__static
+msgid "Fixed value"
+msgstr "Vaste waarde"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "For local development only. Never enable this in production."
+msgstr "Alleen voor lokale ontwikkeling. Schakel dit nooit in productie in."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__force_authn
+msgid "Force Authn"
+msgstr "Authenticatie afdwingen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__friendly_name
+msgid "Friendly Name"
+msgstr "Beschrijvende naam"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__name
+msgid "Full name"
+msgstr "Volledige naam"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__group_xmlids
+msgid "Groups (external IDs, multi-valued)"
+msgstr "Groepen (externe ID's, meerdere waarden)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__slo_binding__post
+msgid "HTTP-POST"
+msgstr "HTTP-POST"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__slo_binding__redirect
+msgid "HTTP-Redirect"
+msgstr "HTTP-Redirect"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__assertion_lifetime
+msgid "How long an issued assertion may be presented to the service provider."
+msgstr ""
+"Hoelang een uitgegeven assertie bij de serviceprovider mag worden"
+" aangeboden."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__id
+msgid "ID"
+msgstr "ID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_pending__request_id
+msgid "ID of the AuthnRequest; empty for IdP-initiated sign-ins."
+msgstr "ID van het AuthnRequest; leeg bij door de IdP gestarte aanmeldingen."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__request_id
+msgid "ID of the LogoutRequest the IdP is waiting an answer for."
+msgstr "ID van het LogoutRequest waarop de IdP een antwoord verwacht."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__ip_address
+msgid "IP Address"
+msgstr "IP-adres"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "IdP-Initiated Sign-In"
+msgstr "Door IdP gestarte aanmelding"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__idp_initiated_url
+msgid "IdP-Initiated Sign-In URL"
+msgstr "URL voor door IdP gestarte aanmelding"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Identity Provider"
+msgstr "Identiteitsprovider"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+msgid "Import"
+msgstr "Importeren"
+
+#. module: odoo_saml_provider
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_metadata_import
+msgid "Import Metadata"
+msgstr "Metadata importeren"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_metadata_import
+msgid "Import SAML Service Provider Metadata"
+msgstr "Metadata van SAML-serviceprovider importeren"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_metadata_import
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+msgid "Import Service Provider Metadata"
+msgstr "Metadata van serviceprovider importeren"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__index
+msgid "Index"
+msgstr "Index"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "Initial signing key"
+msgstr "Eerste ondertekeningssleutel"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__initiator_relay_state
+msgid "Initiator Relay State"
+msgstr "RelayState van de initiator"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__initiator_request_id
+msgid "Initiator Request"
+msgstr "Verzoek van de initiator"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__initiator_sp_id
+msgid "Initiator Sp"
+msgstr "Initiërende SP"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__access_mode__internal
+msgid "Internal users"
+msgstr "Interne gebruikers"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Invalid certificate: %s"
+msgstr "Ongeldig certificaat: %s"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/settings.py:0
+msgid "Invalid public base URL: %s"
+msgstr "Ongeldige openbare basis-URL: %s"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__is_passive
+msgid "Is Passive"
+msgstr "Passief"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__session_indexes
+msgid "JSON list of the SessionIndex values named in the request."
+msgstr ""
+"JSON-lijst van de SessionIndex-waarden die in het verzoek worden genoemd."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Keep Events"
+msgstr "Gebeurtenissen bewaren"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_event_retention_days
+msgid "Keep Events (days)"
+msgstr "Gebeurtenissen bewaren (dagen)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__key_transport_algorithm
+msgid "Key Transport Algorithm"
+msgstr "Algoritme voor sleuteltransport"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__lang
+msgid "Language"
+msgstr "Taal"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__write_uid
+msgid "Last Updated by"
+msgstr "Laatst bijgewerkt door"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__write_date
+msgid "Last Updated on"
+msgstr "Laatst bijgewerkt op"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_metadata_import__sp_id
+msgid "Leave empty to create a new service provider."
+msgstr "Laat leeg om een nieuwe serviceprovider aan te maken."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Leave empty to use <base URL>/saml/idp/metadata."
+msgstr "Laat leeg om <base URL>/saml/idp/metadata te gebruiken."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__return_url
+msgid "Local path to show when a logout started in Odoo has finished."
+msgstr ""
+"Lokaal pad dat wordt getoond wanneer een in Odoo gestarte afmelding is"
+" voltooid."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.logout_page
+msgid "Logged out"
+msgstr "Afgemeld"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__login
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_source__login
+msgid "Login"
+msgstr "Login"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__slo
+msgid "Logout"
+msgstr "Afmelding"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__slo_error
+msgid "Logout message rejected"
+msgstr "Afmeldbericht afgewezen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__access_mode__groups
+msgid "Members of selected groups"
+msgstr "Leden van geselecteerde groepen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__metadata_xml
+msgid "Metadata XML"
+msgstr "Metadata-XML"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__name_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__name
+msgid "Name"
+msgstr "Naam"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__name_format
+msgid "Name Format"
+msgstr "Naamformaat"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__name_id_format
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__name_id_format
+msgid "Name Id Format"
+msgstr "NameID-formaat"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_metadata_import__name
+msgid "Name of the new service provider. Defaults to its entity ID."
+msgstr "Naam van de nieuwe serviceprovider. Standaard is dit de Entity ID."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__name_id
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "NameID"
+msgstr "NameID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__name_id_format
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__name_id_format
+msgid "NameID Format"
+msgstr "NameID-formaat"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_metadata_import__entity_id
+msgid ""
+"Only needed when the metadata file describes several service providers."
+msgstr ""
+"Alleen nodig wanneer het metadatabestand meerdere serviceproviders"
+" beschrijft."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Only one assertion consumer service can be the default."
+msgstr "Slechts één Assertion Consumer Service kan de standaard zijn."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Only one encryption certificate can be configured."
+msgstr "Er kan slechts één versleutelingscertificaat worden geconfigureerd."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "Only one key can be used for signing at a time."
+msgstr ""
+"Er kan slechts één sleutel tegelijk voor ondertekening worden gebruikt."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__partial
+msgid "Partial"
+msgstr "Gedeeltelijk"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__slo_partial
+msgid "Partial logout"
+msgstr "Gedeeltelijke afmelding"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+msgid "Paste the service provider's metadata XML (EntityDescriptor) here."
+msgstr "Plak hier de metadata-XML (EntityDescriptor) van de serviceprovider."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_format__urn:oasis:names:tc:saml:2_0:nameid-format:persistent
+msgid "Persistent (opaque, one per user and application)"
+msgstr "Persistent (ondoorzichtig, één per gebruiker en toepassing)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__phone
+msgid "Phone"
+msgstr "Telefoon"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid "Private Key"
+msgstr "Privésleutel"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__private_key_pem
+msgid "Private Key (PEM)"
+msgstr "Privésleutel (PEM)"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_search
+msgid "Problems"
+msgstr "Problemen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_base_url
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Public Base URL"
+msgstr "Openbare basis-URL"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_key__private_key_pem
+msgid "RSA private key, unencrypted PEM. Leave empty to generate a new key."
+msgstr ""
+"RSA-privésleutel, onversleutelde PEM. Laat leeg om een nieuwe sleutel te"
+" genereren."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__key_transport_algorithm__http://www_w3_org/2001/04/xmlenc#rsa-oaep-mgf1p
+msgid "RSA-OAEP (MGF1 with SHA-1, widest support)"
+msgstr "RSA-OAEP (MGF1 met SHA-1, breedst ondersteund)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__key_transport_algorithm__http://www_w3_org/2009/xmlenc11#rsa-oaep
+msgid "RSA-OAEP (SHA-256, MGF1 with SHA-256)"
+msgstr "RSA-OAEP (SHA-256, MGF1 met SHA-256)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__signature_algorithm__http://www_w3_org/2001/04/xmldsig-more#rsa-sha256
+msgid "RSA-SHA256"
+msgstr "RSA-SHA256"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__signature_algorithm__http://www_w3_org/2001/04/xmldsig-more#rsa-sha384
+msgid "RSA-SHA384"
+msgstr "RSA-SHA384"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__signature_algorithm__http://www_w3_org/2001/04/xmldsig-more#rsa-sha512
+msgid "RSA-SHA512"
+msgstr "RSA-SHA512"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_session__session_key
+msgid ""
+"Random identifier of the Odoo browser session the sign-in happened in. Ties"
+" together the applications a single logout has to reach."
+msgstr ""
+"Willekeurige identificatie van de Odoo-browsersessie waarin de aanmelding"
+" plaatsvond. Verbindt de toepassingen die een Single Logout moet bereiken."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__reauthenticated
+msgid "Reauthenticated"
+msgstr "Opnieuw geauthenticeerd"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_logout__state__new
+msgid "Received"
+msgstr "Ontvangen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_acs__index
+msgid "Referenced by requests as AssertionConsumerServiceIndex."
+msgstr "Verzoeken verwijzen hiernaar als AssertionConsumerServiceIndex."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__name_id_format_strict
+msgid "Refuse Other NameID Formats"
+msgstr "Andere NameID-formaten weigeren"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.actions.act_window,help:odoo_saml_provider.action_saml_idp_service_provider
+msgid ""
+"Register the applications that sign users in through this Odoo, by hand or"
+" from their SAML metadata."
+msgstr ""
+"Registreer de toepassingen die gebruikers via deze Odoo aanmelden, handmatig"
+" of op basis van hun SAML-metadata."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__require_signed_requests
+msgid ""
+"Reject authentication requests that are not signed. Logout messages must"
+" always be signed."
+msgstr ""
+"Authenticatieverzoeken afwijzen die niet zijn ondertekend. Afmeldberichten"
+" moeten altijd zijn ondertekend."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_want_authn_requests_signed
+msgid ""
+"Reject unsigned authentication requests from every service provider and"
+" announce this in the metadata (WantAuthnRequestsSigned)."
+msgstr ""
+"Niet-ondertekende authenticatieverzoeken van elke serviceprovider afwijzen"
+" en dit in de metadata aankondigen (WantAuthnRequestsSigned)."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__relay_state
+msgid "Relay State"
+msgstr "RelayState"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__default_relay_state
+msgid "RelayState sent with IdP-initiated sign-ins."
+msgstr ""
+"RelayState die wordt meegestuurd bij door de IdP gestarte aanmeldingen."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__request_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__request_id
+msgid "Request"
+msgstr "Verzoek"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Requests from the Application"
+msgstr "Verzoeken van de toepassing"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_want_authn_requests_signed
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__require_signed_requests
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Require Signed Authentication Requests"
+msgstr "Ondertekende authenticatieverzoeken vereisen"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid ""
+"Responses are only ever delivered to the assertion consumer services listed"
+" here,\n"
+"                                using the HTTP-POST binding."
+msgstr ""
+"Responsen worden uitsluitend afgeleverd bij de hier vermelde Assertion"
+" Consumer Services, via de HTTP-POST-binding."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_acs__url
+msgid "Responses are only ever sent to URLs registered here."
+msgstr ""
+"Responsen worden uitsluitend verzonden naar URL's die hier zijn"
+" geregistreerd."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Responses to the Application"
+msgstr "Responsen aan de toepassing"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__return_url
+msgid "Return Url"
+msgstr "Retour-URL"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.error_page
+msgid ""
+"Return to the application and try again. If the problem persists, contact"
+" your administrator."
+msgstr ""
+"Ga terug naar de applicatie en probeer het opnieuw. Neem contact op met je"
+" beheerder als het probleem zich blijft voordoen."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_logout__state__running
+msgid "Running"
+msgstr "Bezig"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_acs
+msgid "SAML Assertion Consumer Service"
+msgstr "SAML Assertion Consumer Service"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_attribute
+msgid "SAML Attribute Mapping"
+msgstr "SAML-attribuuttoewijzing"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_flow_mixin
+msgid "SAML Flow State"
+msgstr "SAML-stroomstatus"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_event
+msgid "SAML IdP Audit Event"
+msgstr "Auditgebeurtenis SAML IdP"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_key
+msgid "SAML IdP Signing Key"
+msgstr "Ondertekeningssleutel SAML IdP"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_provider
+msgid "SAML Identity Provider"
+msgstr "SAML-identiteitsprovider"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_pending
+msgid "SAML Pending Sign-In"
+msgstr "Lopende SAML-aanmelding"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_name_id
+msgid "SAML Persistent Name Identifier"
+msgstr "Persistente SAML-naamidentificatie"
+
+#. module: odoo_saml_provider
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_root
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "SAML Provider"
+msgstr "SAML Provider"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_settings
+msgid "SAML Provider Settings"
+msgstr "Instellingen SAML Provider"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_service_provider
+msgid "SAML Service Provider"
+msgstr "SAML-serviceprovider"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_session
+msgid "SAML Session"
+msgstr "SAML-sessie"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_logout
+msgid "SAML Single Logout"
+msgstr "SAML Single Logout"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_attribute__name
+msgid ""
+"SAML attribute Name, e.g. urn:oid:0.9.2342.19200300.100.1.3 or 'email'."
+msgstr ""
+"Name van het SAML-attribuut, bijv. urn:oid:0.9.2342.19200300.100.1.3 of"
+" 'email'."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__digest_algorithm__http://www_w3_org/2001/04/xmlenc#sha256
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__fingerprint
+msgid "SHA-256 Fingerprint"
+msgstr "SHA-256-vingerafdruk"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__digest_algorithm__http://www_w3_org/2001/04/xmldsig-more#sha384
+msgid "SHA-384"
+msgstr "SHA-384"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__digest_algorithm__http://www_w3_org/2001/04/xmlenc#sha512
+msgid "SHA-512"
+msgstr "SHA-512"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid ""
+"Save without key material to generate a new RSA key with a self-signed"
+" certificate,\n"
+"                        or paste an existing key pair below."
+msgstr ""
+"Sla op zonder sleutelmateriaal om een nieuwe RSA-sleutel met een"
+" zelfondertekend certificaat te genereren, of plak hieronder een bestaand"
+" sleutelpaar."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Select at least one group that may sign in."
+msgstr "Selecteer ten minste één groep die zich mag aanmelden."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__session_lifetime
+msgid ""
+"Sent as SessionNotOnOrAfter: the service provider must end its session by"
+" then. 0 sends no limit."
+msgstr ""
+"Wordt verzonden als SessionNotOnOrAfter: de serviceprovider moet zijn sessie"
+" uiterlijk op dat moment beëindigen. Met 0 wordt geen limiet verzonden."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__sequence
+msgid "Sequence"
+msgstr "Reeks"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_allow_http
+msgid "Serve the SAML endpoints without https. For local development only."
+msgstr ""
+"De SAML-endpoints zonder https aanbieden. Alleen voor lokale ontwikkeling."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__sp_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__sp_id
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_search
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_search
+msgid "Service Provider"
+msgstr "Serviceprovider"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_service_provider
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_service_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_list
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_search
+msgid "Service Providers"
+msgstr "Serviceproviders"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__session_ids
+msgid "Session"
+msgstr "Sessie"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__session_count
+msgid "Session Count"
+msgstr "Aantal sessies"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__session_index
+msgid "Session Index"
+msgstr "Sessie-index"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__session_indexes
+msgid "Session Indexes"
+msgstr "Sessie-indexen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__session_key
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__session_key
+msgid "Session Key"
+msgstr "Sessiesleutel"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__session_lifetime
+msgid "Session Lifetime (hours)"
+msgstr "Levensduur sessie (uren)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.constraint,message:odoo_saml_provider.constraint_saml_idp_session_session_index_uniq
+msgid "Session indexes are unique."
+msgstr "Sessie-indexen zijn uniek."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_session
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_session
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_list
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_list
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_search
+msgid "Sessions"
+msgstr "Sessies"
+
+#. module: odoo_saml_provider
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_settings
+msgid "Settings"
+msgstr "Instellingen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__sign_assertion
+msgid "Sign Assertion"
+msgstr "Assertie ondertekenen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__sign_response
+msgid "Sign Response"
+msgstr "Respons ondertekenen"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "Sign in again"
+msgstr "Opnieuw aanmelden"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "Sign in again?"
+msgstr "Opnieuw aanmelden?"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Sign the response, the assertion, or both."
+msgstr "Onderteken de respons, de assertie of beide."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid ""
+"Sign with this key from now on? Service providers must already know its"
+" certificate."
+msgstr ""
+"Vanaf nu met deze sleutel ondertekenen? Serviceproviders moeten het"
+" certificaat ervan al kennen."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__sso
+msgid "Sign-in"
+msgstr "Aanmelding"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__sso_denied
+msgid "Sign-in denied"
+msgstr "Aanmelding geweigerd"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.error_page
+msgid "Sign-in problem"
+msgstr "Probleem bij het aanmelden"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__sso_error
+msgid "Sign-in request rejected"
+msgstr "Aanmeldverzoek afgewezen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__signature_algorithm
+msgid "Signature Algorithm"
+msgstr "Handtekeningalgoritme"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_list
+msgid "Signed In"
+msgstr "Aangemeld op"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Signing & Encryption"
+msgstr "Ondertekening & versleuteling"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__signing_certificates
+msgid "Signing Certificates"
+msgstr "Ondertekeningscertificaten"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid "Signing Key"
+msgstr "Ondertekeningssleutel"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_key
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_key
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_list
+msgid "Signing Keys"
+msgstr "Ondertekeningssleutels"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.post_form
+msgid "Signing in…"
+msgstr "Bezig met aanmelden…"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "Signing key %s"
+msgstr "Ondertekeningssleutel %s"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Single Logout"
+msgstr "Single Logout"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__slo_binding
+msgid "Single Logout Binding"
+msgstr "Single Logout-binding"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__slo_response_url
+msgid "Single Logout Response URL"
+msgstr "Single Logout-respons-URL"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__slo_url
+msgid "Single Logout URL"
+msgstr "Single Logout-URL"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Single Logout URL %(url)s %(problem)s."
+msgstr "Single Logout-URL %(url)s: %(problem)s."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__source
+msgid "Source"
+msgstr "Bron"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__sp_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__sp_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__sp_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__sp_id
+msgid "Sp"
+msgstr "SP"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_base_url
+msgid ""
+"Stable https URL of this Odoo as service providers reach it, e.g."
+" https://odoo.example.com. All SAML endpoints are published below it. Leave"
+" empty to fall back to web.base.url — note that Odoo rewrites web.base.url"
+" when an administrator logs in through another address unless"
+" web.base.url.freeze is set, which would silently change every published"
+" endpoint."
+msgstr ""
+"Stabiele https-URL van deze Odoo zoals serviceproviders die bereiken, bijv."
+" https://odoo.example.com. Alle SAML-endpoints worden daaronder"
+" gepubliceerd. Laat leeg om terug te vallen op web.base.url. Let op: tenzij"
+" web.base.url.freeze is ingesteld, herschrijft Odoo web.base.url wanneer een"
+" beheerder zich via een ander adres aanmeldt, waardoor elk gepubliceerd"
+" endpoint ongemerkt zou veranderen."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid ""
+"Stable https address of this Odoo. Every SAML endpoint is published below"
+" it."
+msgstr ""
+"Stabiel https-adres van deze Odoo. Elk SAML-endpoint wordt daaronder"
+" gepubliceerd."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__state
+msgid "State"
+msgstr "Status"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__subject
+msgid "Subject"
+msgstr "Onderwerp"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Subject & Attributes"
+msgstr "Onderwerp & attributen"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__subject_name_id
+msgid "Subject Name"
+msgstr "Onderwerpnaam"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The assertion lifetime must be between 60 and 3600 seconds."
+msgstr "De levensduur van de assertie moet tussen 60 en 3600 seconden liggen."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "The certificate does not belong to the private key."
+msgstr "Het certificaat hoort niet bij de privésleutel."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/settings.py:0
+msgid "The clock skew must be between 0 and 600 seconds."
+msgstr "De klokafwijking moet tussen 0 en 600 seconden liggen."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/settings.py:0
+msgid "The entity ID is limited to 1024 characters."
+msgstr "De Entity ID mag maximaal 1024 tekens lang zijn."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The entity ID must be 1-1024 characters without surrounding spaces."
+msgstr ""
+"De Entity ID moet 1-1024 tekens lang zijn, zonder spaties aan het begin of"
+" einde."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_entity_id
+msgid ""
+"The identity provider's SAML entityID. Leave empty to use <base"
+" URL>/saml/idp/metadata. Service providers store this value; do not change"
+" it once applications are connected."
+msgstr ""
+"De SAML-entityID van de identiteitsprovider. Laat leeg om <base"
+" URL>/saml/idp/metadata te gebruiken. Serviceproviders slaan deze waarde op;"
+" wijzig deze niet meer zodra er toepassingen zijn gekoppeld."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The metadata could not be read: %s"
+msgstr "De metadata kon niet worden gelezen: %s"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/metadata_import.py:0
+msgid "The metadata describes %(found)s, not %(expected)s."
+msgstr "De metadata beschrijft %(found)s, niet %(expected)s."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The metadata holds an unreadable certificate: %s"
+msgstr "De metadata bevat een onleesbaar certificaat: %s"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid ""
+"The metadata lists no assertion consumer service with the HTTP-POST binding,"
+" which is the only one this identity provider answers on."
+msgstr ""
+"De metadata vermeldt geen Assertion Consumer Service met de"
+" HTTP-POST-binding, de enige waarop deze identiteitsprovider antwoordt."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/settings.py:0
+msgid "The number of days events are kept cannot be negative."
+msgstr ""
+"Het aantal dagen dat gebeurtenissen worden bewaard, kan niet negatief zijn."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_key__signing
+msgid ""
+"The one key that signs responses, assertions, logout messages and metadata."
+" Every other active key is only published in the metadata, so that service"
+" providers can learn a new key before it starts signing."
+msgstr ""
+"De enige sleutel die responsen, asserties, afmeldberichten en metadata"
+" ondertekent. Elke andere actieve sleutel wordt alleen in de metadata"
+" gepubliceerd, zodat serviceproviders een nieuwe sleutel kunnen leren kennen"
+" voordat deze gaat ondertekenen."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__entity_id
+msgid ""
+"The service provider's SAML entityID, exactly as it appears as Issuer in its"
+" requests."
+msgstr ""
+"De SAML-entityID van de serviceprovider, exact zoals deze als Issuer in zijn"
+" verzoeken voorkomt."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The session lifetime cannot be negative."
+msgstr "De levensduur van de sessie kan niet negatief zijn."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid ""
+"The signing key cannot be archived. Switch signing to another key first."
+msgstr ""
+"De ondertekeningssleutel kan niet worden gearchiveerd. Schakel eerst over op"
+" een andere sleutel voor ondertekening."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid ""
+"The signing key cannot be deleted. Switch signing to another key first."
+msgstr ""
+"De ondertekeningssleutel kan niet worden verwijderd. Schakel eerst over op"
+" een andere sleutel voor ondertekening."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.error_page
+msgid "The single sign-on request could not be processed"
+msgstr "Het single sign-on-verzoek kon niet worden verwerkt"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_pending__reauthenticated
+msgid "The user was sent to the login form to honour ForceAuthn."
+msgstr ""
+"De gebruiker is naar het aanmeldformulier gestuurd om aan ForceAuthn te"
+" voldoen."
+
+#. module: odoo_saml_provider
+#: model:ir.model.constraint,message:odoo_saml_provider.constraint_saml_idp_acs_sp_url_uniq
+msgid "This URL is already registered for the service provider."
+msgstr "Deze URL is al geregistreerd voor de serviceprovider."
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "This certificate has expired."
+msgstr "Dit certificaat is verlopen."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_list
+msgid "Time"
+msgstr "Tijdstip"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__tz
+msgid "Timezone"
+msgstr "Tijdzone"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_flow_mixin__token_hash
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__token_hash
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__token_hash
+msgid "Token Hash"
+msgstr "Token-hash"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid ""
+"Tolerated clock difference to service providers in seconds (default 120)."
+msgstr ""
+"Toegestaan klokverschil met serviceproviders in seconden (standaard 120)."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_clock_skew
+msgid ""
+"Tolerated clock difference to service providers. 0 uses the default of 120"
+" seconds."
+msgstr ""
+"Toegestaan klokverschil met serviceproviders. Met 0 wordt de standaardwaarde"
+" van 120 seconden gebruikt."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_format__urn:oasis:names:tc:saml:2_0:nameid-format:transient
+msgid "Transient (new for every login)"
+msgstr "Transient (nieuw bij elke aanmelding)"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_search
+msgid "Type"
+msgstr "Type"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__name_format__urn:oasis:names:tc:saml:2_0:attrname-format:uri
+msgid "URI"
+msgstr "URI"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__url
+msgid "URL"
+msgstr "URL"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__name_format__urn:oasis:names:tc:saml:2_0:attrname-format:unspecified
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_format__urn:oasis:names:tc:saml:1_1:nameid-format:unspecified
+msgid "Unspecified"
+msgstr "Niet gespecificeerd"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__name_id_source
+msgid "Unspecified NameID Value"
+msgstr "Waarde van niet-gespecificeerde NameID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__sp_id
+msgid "Update Service Provider"
+msgstr "Bij te werken serviceprovider"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Update from Metadata"
+msgstr "Bijwerken op basis van metadata"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid "Use for Signing"
+msgstr "Gebruiken voor ondertekening"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__signing
+msgid "Used for Signing"
+msgstr "Gebruikt voor ondertekening"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_acs__is_default
+msgid "Used when a request names no endpoint."
+msgstr "Wordt gebruikt wanneer een verzoek geen endpoint noemt."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__name_id_format
+msgid "Used when the request does not ask for a specific format."
+msgstr ""
+"Wordt gebruikt wanneer het verzoek niet om een specifiek formaat vraagt."
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_res_users
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__user_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__user_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__user_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__user_id
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_search
+msgid "User"
+msgstr "Gebruiker"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__user_agent
+msgid "User Agent"
+msgstr "User-agent"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__user_id
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_source__user_id
+msgid "User ID"
+msgstr "Gebruikers-ID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__not_before
+msgid "Valid From"
+msgstr "Geldig vanaf"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__not_after
+msgid "Valid Until"
+msgstr "Geldig tot"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__value
+msgid "Value"
+msgstr "Waarde"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__name_id_source
+msgid ""
+"What an 'unspecified' NameID contains. The e-mail address is the login,"
+" never the e-mail of the contact, which users can change themselves; a user"
+" whose login is no address cannot sign in with it."
+msgstr ""
+"Wat een 'unspecified' NameID bevat. Het e-mailadres is de login, nooit het"
+" e-mailadres van het contact, dat gebruikers zelf kunnen wijzigen; een"
+" gebruiker van wie de login geen adres is, kan zich er niet mee aanmelden."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__slo_url
+msgid ""
+"Where logout requests are sent. Leave empty if the application has no SLO."
+" Single logout also needs the application's signing certificate."
+msgstr ""
+"Waar afmeldverzoeken naartoe worden gestuurd. Laat leeg als de toepassing"
+" geen SLO heeft. Voor Single Logout is ook het ondertekeningscertificaat van"
+" de toepassing nodig."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__slo_response_url
+msgid ""
+"Where logout responses are sent, when it differs from the Single Logout URL."
+msgstr ""
+"Waar afmeldresponsen naartoe worden gestuurd, als dat afwijkt van de Single"
+" Logout-URL."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__access_mode
+msgid "Who May Sign In"
+msgstr "Wie zich mag aanmelden"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__encryption_certificate
+msgid "X.509 certificate (PEM) assertions are encrypted to."
+msgstr "X.509-certificaat (PEM) waarmee asserties worden versleuteld."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_key__certificate_pem
+msgid ""
+"X.509 certificate for the private key. Leave empty to generate a self-signed"
+" certificate."
+msgstr ""
+"X.509-certificaat voor de privésleutel. Laat leeg om een zelfondertekend"
+" certificaat te genereren."
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__signing_certificates
+msgid ""
+"X.509 certificates (PEM, one or more) the service provider signs its"
+" requests with."
+msgstr ""
+"X.509-certificaten (PEM, een of meer) waarmee de serviceprovider zijn"
+" verzoeken ondertekent."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.logout_page
+msgid "You are logged out of Odoo"
+msgstr "Je bent afgemeld bij Odoo"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.post_form
+msgid "Your browser does not run JavaScript. Press the button to continue."
+msgstr "Je browser voert geen JavaScript uit. Druk op de knop om door te gaan."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "Your current Odoo session will be ended for this."
+msgstr "Je huidige Odoo-sessie wordt hiervoor beëindigd."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "asks you to sign in again."
+msgstr "vraagt je om je opnieuw aan te melden."
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "e.g. Nextcloud"
+msgstr "bijv. Nextcloud"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "https://app.example.com/saml/acs"
+msgstr "https://app.example.com/saml/acs"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "https://app.example.com/saml/metadata"
+msgstr "https://app.example.com/saml/metadata"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "https://app.example.com/saml/slo"
+msgstr "https://app.example.com/saml/slo"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "https://odoo.example.com"
+msgstr "https://odoo.example.com"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "it must be an absolute http(s) URL"
+msgstr "het moet een absolute http(s)-URL zijn"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "it must not contain a query string or fragment"
+msgstr "de URL mag geen querystring of fragment bevatten"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "it must use https"
+msgstr "de URL moet https gebruiken"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "must be an absolute http(s) URL"
+msgstr "moet een absolute http(s)-URL zijn"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "must not contain a fragment"
+msgstr "mag geen fragment bevatten"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "the URL is empty"
+msgstr "de URL is leeg"

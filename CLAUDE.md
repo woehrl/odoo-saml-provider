@@ -103,6 +103,17 @@ Codify lint exceptions in `pyproject.toml` with a comment, not inline.
   rights and the access check methods. Whatever an administrator does in the
   user interface needs a test with `with_user()` (see
   `test_models_are_for_administrators_only`, `test_views_load_for_an_administrator`).
+- **Translations** (`i18n/*.po`, no `.pot` in the repository): Odoo extracts a
+  whole block of a view, with its inline tags and the whitespace of the XML
+  source, as one term; a `msgid` that differs matches nothing and nothing
+  reports it. After changing a text, export the terms from a database with the
+  module installed (18.0: `odoo -d <db> --modules=odoo_saml_provider
+  --i18n-export=x.pot`, from 19.0: `odoo i18n export -d <db> -o x.pot
+  odoo_saml_provider`) and copy the `msgid` from there into every language.
+  The pages in `views/templates.xml` keep the DOCTYPE in an element of its own
+  and the title in `page_title`: Odoo translates neither a template that starts
+  with the DOCTYPE nor the content of `<title>`. `_problem_texts()` holds what
+  `url_problem` and `endpoint_problem` answer once more for translation.
 - **E-mail means login.** `login_address()` is the only source of a user's
   e-mail address; never read `user.email` or the partner for it. Groups leave
   the module as external IDs only.

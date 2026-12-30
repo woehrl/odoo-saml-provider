@@ -787,6 +787,17 @@ class TestSamlIdp(HttpCase):
         with self.assertRaises(AccessError):
             self.env["saml_idp.metadata.import"].with_user(self.user).create({"metadata_xml": "<html/>"})
 
+    def test_pages_are_translated(self):
+        # Odoo skips a template whose text starts with the DOCTYPE, and the
+        # content of <title>: neither may happen to the pages users see.
+        self.env["res.lang"]._activate_lang("de_DE")
+        self.env["ir.module.module"]._load_module_terms(["odoo_saml_provider"], ["de_DE"])
+        response = self.url_open("/saml/idp/sso", headers={"Accept-Language": "de-DE"}, allow_redirects=False)
+        self.assertEqual(response.status_code, 400)
+        self.assertTrue(response.text.lstrip().startswith("<!DOCTYPE html>"), response.text[:80])
+        self.assertIn("<title>Problem bei der Anmeldung</title>", response.text)
+        self.assertIn("konnte nicht verarbeitet werden", response.text)
+
     def test_views_load_for_an_administrator(self):
         admin = new_test_user(self.env, login="saml_admin2", groups="base.group_system")
         for xmlid in (

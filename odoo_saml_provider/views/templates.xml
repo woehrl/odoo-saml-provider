@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- For the translations: Odoo skips a whole template whose text starts
+         with the DOCTYPE, hence the element of its own around it, and it never
+         translates the content of <title>, hence page_title. -->
+
     <!-- HTTP-POST binding: a self-submitting form that carries the SAML message
          to the service provider (SAML bindings 3.5). Deliberately free of any
          Odoo assets and of the Odoo CSRF token: this form posts to another site. -->
-    <template id="post_form" name="SAML POST Binding">&lt;!DOCTYPE html&gt;
+    <template id="post_form" name="SAML POST Binding"><t t-translation="off">&lt;!DOCTYPE html&gt;</t>
 <html>
     <head>
         <meta charset="utf-8"/>
         <meta name="robots" content="noindex"/>
-        <title>Signing in…</title>
+        <t t-set="page_title">Signing in…</t>
+        <title t-out="page_title"/>
     </head>
     <body onload="document.forms[0].submit()">
         <form method="post" t-att-action="url">
@@ -23,13 +28,14 @@
 </html>
     </template>
 
-    <template id="error_page" name="SAML Error">&lt;!DOCTYPE html&gt;
+    <template id="error_page" name="SAML Error"><t t-translation="off">&lt;!DOCTYPE html&gt;</t>
 <html>
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <meta name="robots" content="noindex"/>
-        <title>Sign-in problem</title>
+        <t t-set="page_title">Sign-in problem</t>
+        <title t-out="page_title"/>
         <style>
             body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f7; color: #212529; }
             main { max-width: 32rem; margin: 12vh auto; padding: 2rem; background: #fff; border-radius: .5rem;
@@ -51,13 +57,14 @@
 
     <!-- ForceAuthn for a signed-in user. Same-site form, so it carries the
          Odoo CSRF token; only the POST ends the session. -->
-    <template id="reauth_page" name="SAML Sign In Again">&lt;!DOCTYPE html&gt;
+    <template id="reauth_page" name="SAML Sign In Again"><t t-translation="off">&lt;!DOCTYPE html&gt;</t>
 <html>
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <meta name="robots" content="noindex"/>
-        <title>Sign in again?</title>
+        <t t-set="page_title">Sign in again?</t>
+        <title t-out="page_title"/>
         <style>
             body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f7; color: #212529; }
             main { max-width: 32rem; margin: 12vh auto; padding: 2rem; background: #fff; border-radius: .5rem;
@@ -89,13 +96,14 @@
 </html>
     </template>
 
-    <template id="logout_page" name="SAML Logout Result">&lt;!DOCTYPE html&gt;
+    <template id="logout_page" name="SAML Logout Result"><t t-translation="off">&lt;!DOCTYPE html&gt;</t>
 <html>
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <meta name="robots" content="noindex"/>
-        <title>Logged out</title>
+        <t t-set="page_title">Logged out</t>
+        <title t-out="page_title"/>
         <style>
             body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f7; color: #212529; }
             main { max-width: 32rem; margin: 12vh auto; padding: 2rem; background: #fff; border-radius: .5rem;
