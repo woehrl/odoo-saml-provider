@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 
 from .. import compat
 from ..samlcore import bindings, dsig, messages, metadata, xmlenc, xmlutil
@@ -153,7 +153,7 @@ class SamlIdpProvider(models.AbstractModel):
         )
 
     @api.model
-    @tools.ormcache("key_id", "content")
+    @compat.ormcache("key_id", "content")
     def _signed_metadata(self, key_id, content):
         """The signed document for one state of configuration and keys.
 

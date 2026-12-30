@@ -9,6 +9,11 @@ try:  # Odoo 20: session helpers are module functions
 except ImportError:  # Odoo 18/19: methods on the session object
     _session_logout = None
 
+try:  # Odoo 20
+    from odoo.api import ormcache
+except ImportError:  # Odoo 18/19
+    from odoo.tools import ormcache
+
 
 def session_logout(session):
     """End the Odoo login of ``session`` (drops every key, rotates the id)."""
