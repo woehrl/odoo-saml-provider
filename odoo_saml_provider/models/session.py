@@ -63,6 +63,11 @@ class SamlIdpFlowMixin(models.AbstractModel):
     def _gc_expired(self):
         if self._abstract:  # the vacuum also visits the mixin itself, which has no table
             return
+        # Kept for an hour after they expired (75 minutes in all). A logout
+        # request counts as fresh for 25 minutes at most (REQUEST_MAX_AGE plus
+        # twice the largest clock skew), and the record of the logout it
+        # started is how a repeated request is recognised: do not shorten this
+        # below that time.
         self.sudo().search([("expires_at", "<", fields.Datetime.now() - timedelta(hours=1))]).unlink()
 
 
@@ -128,8 +133,8 @@ class SamlIdpLogout(models.Model):
     user_id = fields.Many2one("res.users", ondelete="cascade")
     session_key = fields.Char(help="Browser session a logout started in Odoo belongs to.")
     # Who asked (empty when the logout started in Odoo).
-    initiator_sp_id = fields.Many2one("saml_idp.service_provider", ondelete="cascade")
-    initiator_request_id = fields.Char()
+    initiator_sp_id = fields.Many2one("saml_idp.service_provider", ondelete="cascade", index=True)
+    initiator_request_id = fields.Char(index=True, help="ID of the LogoutRequest; a second request with it is refused.")
     initiator_relay_state = fields.Char()
     name_id = fields.Char()
     name_id_format = fields.Char()

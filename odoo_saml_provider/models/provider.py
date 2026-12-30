@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
-from odoo import api, fields, models
+from odoo import api, fields, models, tools
 
 from .. import compat
 from ..samlcore import bindings, dsig, messages, metadata, xmlenc, xmlutil
@@ -132,15 +132,31 @@ class SamlIdpProvider(models.AbstractModel):
         config, key = self._ready()
         published = self.env["saml_idp.key"]._published_keys()
         certificates = [k._certificate_b64() for k in published.sorted(lambda k: (not k.signing, -k.id))]
-        descriptor = metadata.build_idp_metadata(
-            config.entity_id,
-            config.sso_url,
-            config.slo_url,
-            certificates,
-            c.NAMEID_FORMATS,
-            want_authn_requests_signed=config.want_authn_requests_signed,
+        return self._signed_metadata(
+            key.id,
+            (config.entity_id, config.sso_url, config.slo_url, config.want_authn_requests_signed, tuple(certificates)),
         )
-        private_key, certificate_b64 = key._load()
+
+    @api.model
+    @tools.ormcache("key_id", "content")
+    def _signed_metadata(self, key_id, content):
+        """The signed document for one state of configuration and keys.
+
+        The endpoint is public: without the cache every request would cost a
+        signature with the private key. Everything the document contains is
+        part of the cache key (a key's certificate cannot change without its
+        private key), so a change of settings or keys yields a new document.
+        """
+        entity_id, sso_url, slo_url, want_authn_requests_signed, certificates = content
+        descriptor = metadata.build_idp_metadata(
+            entity_id,
+            sso_url,
+            slo_url,
+            list(certificates),
+            c.NAMEID_FORMATS,
+            want_authn_requests_signed=want_authn_requests_signed,
+        )
+        private_key, certificate_b64 = self.env["saml_idp.key"].browse(key_id)._load()
         dsig.sign_element(descriptor, private_key, certificate_b64)
         return xmlutil.serialize(descriptor)
 
@@ -235,7 +251,9 @@ class SamlIdpProvider(models.AbstractModel):
             "url": url,
             "param": param,
             "value": bindings.post_encode(xmlutil.serialize(element)),
-            "relay_state": relay_state,
+            # A flow record gives False for "no RelayState"; the form and the
+            # redirect encoder only leave the parameter out for None.
+            "relay_state": relay_state or None,
         }
 
     @api.model
@@ -260,7 +278,7 @@ class SamlIdpProvider(models.AbstractModel):
             dsig.sign_element(element, private_key, certificate_b64, sp.signature_algorithm, sp.digest_algorithm)
             return self._post_action(destination, param, element, relay_state)
         url = bindings.encode_redirect(
-            destination, param, xmlutil.serialize(element), relay_state, private_key, sp.signature_algorithm
+            destination, param, xmlutil.serialize(element), relay_state or None, private_key, sp.signature_algorithm
         )
         return {"action": "redirect", "url": url}
 
@@ -316,15 +334,19 @@ class SamlIdpProvider(models.AbstractModel):
         return {"action": "continue", "token": token}
 
     @api.model
-    def _sso_initiate(self, sp, relay_state=None):
-        """Start an IdP-initiated sign-in (unsolicited response, profiles §4.1.5)."""
+    def _sso_initiate(self, sp):
+        """Start an IdP-initiated sign-in (unsolicited response, profiles §4.1.5).
+
+        The RelayState is the application's configured one, never a value from
+        the request: applications commonly open it as a URL after sign-in.
+        """
         self._ready()
         if not sp or not sp.active or not sp.allow_idp_initiated:
             raise SAMLRequestError("IdP-initiated sign-in is not enabled for this service provider")
         _pending, token = self.env["saml_idp.pending"]._start({
             "sp_id": sp.id,
             "acs_url": sp._resolve_acs(),
-            "relay_state": bindings.check_relay_state(relay_state or sp.default_relay_state or None),
+            "relay_state": bindings.check_relay_state(sp.default_relay_state or None),
             "name_id_format": sp.name_id_format,
             "authn_context": c.AC_PASSWORD_PROTECTED_TRANSPORT,
         })
@@ -484,6 +506,14 @@ class SamlIdpProvider(models.AbstractModel):
             request = messages.parse_logout_request(root)
             if request.destination and request.destination != config.slo_url:
                 raise SAMLRequestError("The request was sent to a different destination")
+            # A logout request is acted on once. A copy of a signed request
+            # (from a browser history, a proxy log) would otherwise be good
+            # for as long as it counts as fresh, in any browser. The record of
+            # a logout outlives that time: see saml_idp.logout._gc_expired.
+            if self.env["saml_idp.logout"].sudo().search_count(
+                [("initiator_sp_id", "=", sp.id), ("initiator_request_id", "=", request.id)], limit=1
+            ):
+                raise SAMLRequestError("This logout request was already received")
         except SAMLError as exc:
             self.env["saml_idp.event"]._log("slo_error", exc.message, sp=sp)
             raise
