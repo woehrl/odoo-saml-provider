@@ -1,0 +1,1684 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* odoo_saml_provider
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 18:00+0000\n"
+"PO-Revision-Date: 2026-12-30 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid ""
+"-----BEGIN CERTIFICATE-----\n"
+"…\n"
+"-----END CERTIFICATE-----"
+msgstr ""
+"-----BEGIN CERTIFICATE-----\n"
+"…\n"
+"-----END CERTIFICATE-----"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "A certificate was given without its private key."
+msgstr "提供了证书，但缺少对应的私钥。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.constraint,message:odoo_saml_provider.constraint_saml_idp_service_provider_entity_id_uniq
+msgid "A service provider with this entity ID already exists."
+msgstr "已存在使用此实体 ID 的服务提供商。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.constraint,message:odoo_saml_provider.constraint_saml_idp_name_id_user_sp_uniq
+msgid "A user has one persistent identifier per application."
+msgstr "每个用户在每个应用程序中只有一个持久标识符。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "ACS URL %(url)s %(problem)s."
+msgstr "ACS URL %(url)s 无效：%(problem)s。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__data_encryption_algorithm__http://www_w3_org/2001/04/xmlenc#aes128-cbc
+msgid "AES-128-CBC (legacy)"
+msgstr "AES-128-CBC（旧版）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__data_encryption_algorithm__http://www_w3_org/2009/xmlenc11#aes128-gcm
+msgid "AES-128-GCM"
+msgstr "AES-128-GCM"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__data_encryption_algorithm__http://www_w3_org/2001/04/xmlenc#aes256-cbc
+msgid "AES-256-CBC (legacy)"
+msgstr "AES-256-CBC（旧版）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__data_encryption_algorithm__http://www_w3_org/2009/xmlenc11#aes256-gcm
+msgid "AES-256-GCM"
+msgstr "AES-256-GCM"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__allow_sha1
+msgid "Accept SHA-1 Signatures"
+msgstr "接受 SHA-1 签名"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__allow_sha1
+msgid ""
+"Accept request signatures made with SHA-1. Only for legacy applications that"
+" cannot do better."
+msgstr "接受使用 SHA-1 生成的请求签名。仅适用于无法支持更强算法的旧版应用程序。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__acs_url
+msgid "Acs Url"
+msgstr "ACS URL"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__active
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__active
+msgid "Active"
+msgstr "启用"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__access_mode__all
+msgid "All users, including portal"
+msgstr "所有用户，包括门户用户"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__allow_idp_initiated
+msgid "Allow IdP-Initiated Sign-In"
+msgstr "允许 IdP 发起的登录"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_allow_http
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Allow Plain HTTP"
+msgstr "允许明文 HTTP"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__allow_idp_initiated
+msgid ""
+"Allow starting a sign-in from Odoo without a request from the application"
+" (unsolicited response)."
+msgstr "允许在没有应用程序请求的情况下从 Odoo 发起登录（未经请求的响应）。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__group_ids
+msgid "Allowed Groups"
+msgstr "允许的群组"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "An archived key cannot be used for signing."
+msgstr "已归档的密钥不能用于签名。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__name_id_format_strict
+msgid ""
+"Answer requests for a different NameID format with InvalidNameIDPolicy"
+" instead of honouring them."
+msgstr "对于请求其他 NameID 格式的情况，以 InvalidNameIDPolicy 响应，而不是满足该请求。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Application Signing Certificates"
+msgstr "应用程序签名证书"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Applies to every service provider and is announced in the metadata."
+msgstr "适用于所有服务提供商，并在元数据中公布。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_search
+msgid "Archived"
+msgstr "归档"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__acs_ids
+msgid "Assertion Consumer Services"
+msgstr "断言消费者服务"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Assertion Encryption"
+msgstr "断言加密"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__assertion_lifetime
+msgid "Assertion Lifetime (seconds)"
+msgstr "断言有效期（秒）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__partial
+msgid "At least one application could not be logged out."
+msgstr "至少有一个应用程序未能登出。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.logout_page
+msgid ""
+"At least one application did not confirm the logout and may still be signed"
+" in.\n"
+"               Close your browser to end those sessions."
+msgstr "至少有一个应用程序未确认登出，您可能仍处于登录状态。请关闭浏览器以结束这些会话。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__attribute_ids
+msgid "Attributes"
+msgstr "属性"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_event_retention_days
+msgid ""
+"Audit events older than this are deleted by the daily cleanup. 0 keeps them"
+" for good."
+msgstr "早于此天数的审计事件将由每日清理任务删除。0 表示永久保留。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__authn_context
+msgid "Authn Context"
+msgstr "认证上下文"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.logout_page
+msgid "Back to the login page"
+msgstr "返回登录页面"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__name_format__urn:oasis:names:tc:saml:2_0:attrname-format:basic
+msgid "Basic"
+msgstr "基本"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__session_key
+msgid "Browser session a logout started in Odoo belongs to."
+msgstr "从 Odoo 发起的登出所属的浏览器会话。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "Cancel"
+msgstr "取消"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid "Certificate"
+msgstr "证书"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__certificate_pem
+msgid "Certificate (PEM)"
+msgstr "证书 (PEM)"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Clock Skew"
+msgstr "时钟偏差"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_clock_skew
+msgid "Clock Skew (seconds)"
+msgstr "时钟偏差（秒）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__company_id
+msgid "Company ID"
+msgstr "公司 ID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__company
+msgid "Company name"
+msgstr "公司名称"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置设定"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.actions.act_window,help:odoo_saml_provider.action_saml_idp_service_provider
+msgid "Connect an application"
+msgstr "连接应用程序"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.post_form
+msgid "Continue"
+msgstr "继续"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__create_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__create_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__create_date
+msgid "Created on"
+msgstr "创建日期"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__current_sp_id
+msgid "Current Sp"
+msgstr "当前服务提供商"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__data_encryption_algorithm
+msgid "Data Encryption Algorithm"
+msgstr "数据加密算法"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Days after which audit events are deleted. 0 keeps them for good."
+msgstr "审计事件在多少天后删除。0 表示永久保留。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__is_default
+msgid "Default"
+msgstr "默认"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__default_relay_state
+msgid "Default Relay State"
+msgstr "默认 RelayState"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__description
+msgid "Description"
+msgstr "描述"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__digest_algorithm
+msgid "Digest Algorithm"
+msgstr "摘要算法"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+msgid "Discard"
+msgstr "放弃"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__display_name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_logout__state__done
+msgid "Done"
+msgstr "完成"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__email
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_source__email
+msgid "E-mail (the login, when it is an address)"
+msgstr "电子邮件（登录名为电子邮件地址时，取登录名）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_format__urn:oasis:names:tc:saml:1_1:nameid-format:emailaddress
+msgid "E-mail address"
+msgstr "电子邮件地址"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Each assertion consumer service needs its own index."
+msgstr "每个断言消费者服务都需要有自己的索引。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__encrypt_assertion
+msgid "Encrypt Assertion"
+msgstr "加密断言"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Encrypting assertions needs the application's encryption certificate."
+msgstr "加密断言需要应用程序的加密证书。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__encryption_certificate
+msgid "Encryption Certificate"
+msgstr "加密证书"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Endpoints"
+msgstr "端点"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_entity_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__entity_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__entity_id
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Entity ID"
+msgstr "实体 ID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__event_type
+msgid "Event Type"
+msgstr "事件类型"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_event
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_event
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_list
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_search
+msgid "Events"
+msgstr "事件"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__expired
+msgid "Expired"
+msgstr "已过期"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_flow_mixin__expires_at
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__expires_at
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__expires_at
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__expires_at
+msgid "Expires At"
+msgstr "过期时间"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__static_value
+msgid "Fixed Value"
+msgstr "固定值"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__static
+msgid "Fixed value"
+msgstr "固定值"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "For local development only. Never enable this in production."
+msgstr "仅用于本地开发。切勿在生产环境中启用。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__force_authn
+msgid "Force Authn"
+msgstr "强制认证 (ForceAuthn)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__friendly_name
+msgid "Friendly Name"
+msgstr "友好名称"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__name
+msgid "Full name"
+msgstr "全名"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__group_xmlids
+msgid "Groups (external IDs, multi-valued)"
+msgstr "群组（外部 ID，多值）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__slo_binding__post
+msgid "HTTP-POST"
+msgstr "HTTP-POST"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__slo_binding__redirect
+msgid "HTTP-Redirect"
+msgstr "HTTP-Redirect"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__assertion_lifetime
+msgid "How long an issued assertion may be presented to the service provider."
+msgstr "已签发的断言可以向服务提供商出示的时长。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__id
+msgid "ID"
+msgstr "ID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_pending__request_id
+msgid "ID of the AuthnRequest; empty for IdP-initiated sign-ins."
+msgstr "AuthnRequest 的 ID；对于 IdP 发起的登录则为空。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__request_id
+msgid "ID of the LogoutRequest the IdP is waiting an answer for."
+msgstr "IdP 正在等待响应的 LogoutRequest 的 ID。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__ip_address
+msgid "IP Address"
+msgstr "IP 地址"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "IdP-Initiated Sign-In"
+msgstr "IdP 发起的登录"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__idp_initiated_url
+msgid "IdP-Initiated Sign-In URL"
+msgstr "IdP 发起的登录 URL"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Identity Provider"
+msgstr "身份提供商"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+msgid "Import"
+msgstr "导入"
+
+#. module: odoo_saml_provider
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_metadata_import
+msgid "Import Metadata"
+msgstr "导入元数据"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_metadata_import
+msgid "Import SAML Service Provider Metadata"
+msgstr "导入 SAML 服务提供商元数据"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_metadata_import
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+msgid "Import Service Provider Metadata"
+msgstr "导入服务提供商元数据"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__index
+msgid "Index"
+msgstr "索引"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "Initial signing key"
+msgstr "初始签名密钥"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__initiator_relay_state
+msgid "Initiator Relay State"
+msgstr "发起方 RelayState"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__initiator_request_id
+msgid "Initiator Request"
+msgstr "发起方请求"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__initiator_sp_id
+msgid "Initiator Sp"
+msgstr "发起方服务提供商"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__access_mode__internal
+msgid "Internal users"
+msgstr "内部用户"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Invalid certificate: %s"
+msgstr "证书无效：%s"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/settings.py:0
+msgid "Invalid public base URL: %s"
+msgstr "公共基础 URL 无效：%s"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__is_passive
+msgid "Is Passive"
+msgstr "被动模式 (IsPassive)"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__session_indexes
+msgid "JSON list of the SessionIndex values named in the request."
+msgstr "请求中指定的 SessionIndex 值的 JSON 列表。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Keep Events"
+msgstr "保留事件"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_event_retention_days
+msgid "Keep Events (days)"
+msgstr "保留事件（天）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__key_transport_algorithm
+msgid "Key Transport Algorithm"
+msgstr "密钥传输算法"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__lang
+msgid "Language"
+msgstr "语言"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__write_uid
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__write_date
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__write_date
+msgid "Last Updated on"
+msgstr "上次更新日期"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_metadata_import__sp_id
+msgid "Leave empty to create a new service provider."
+msgstr "留空则创建新的服务提供商。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Leave empty to use <base URL>/saml/idp/metadata."
+msgstr "留空则使用 <base URL>/saml/idp/metadata。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__return_url
+msgid "Local path to show when a logout started in Odoo has finished."
+msgstr "从 Odoo 发起的登出完成后显示的本地路径。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.logout_page
+msgid "Logged out"
+msgstr "已登出"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__login
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_source__login
+msgid "Login"
+msgstr "登录名"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__slo
+msgid "Logout"
+msgstr "登出"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__slo_error
+msgid "Logout message rejected"
+msgstr "登出消息被驳回"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__access_mode__groups
+msgid "Members of selected groups"
+msgstr "所选群组的成员"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__metadata_xml
+msgid "Metadata XML"
+msgstr "元数据 XML"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__name_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__name
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__name
+msgid "Name"
+msgstr "名称"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__name_format
+msgid "Name Format"
+msgstr "名称格式"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__name_id_format
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__name_id_format
+msgid "Name Id Format"
+msgstr "NameID 格式"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_metadata_import__name
+msgid "Name of the new service provider. Defaults to its entity ID."
+msgstr "新服务提供商的名称。默认为其实体 ID。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__name_id
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "NameID"
+msgstr "NameID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__name_id_format
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__name_id_format
+msgid "NameID Format"
+msgstr "NameID 格式"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_metadata_import__entity_id
+msgid ""
+"Only needed when the metadata file describes several service providers."
+msgstr "仅当元数据文件描述了多个服务提供商时才需要。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Only one assertion consumer service can be the default."
+msgstr "只能有一个断言消费者服务作为默认服务。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Only one encryption certificate can be configured."
+msgstr "只能配置一个加密证书。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "Only one key can be used for signing at a time."
+msgstr "同一时间只能使用一个密钥进行签名。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__partial
+msgid "Partial"
+msgstr "部分完成"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__slo_partial
+msgid "Partial logout"
+msgstr "部分登出"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+msgid "Paste the service provider's metadata XML (EntityDescriptor) here."
+msgstr "在此处粘贴服务提供商的元数据 XML (EntityDescriptor)。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_format__urn:oasis:names:tc:saml:2_0:nameid-format:persistent
+msgid "Persistent (opaque, one per user and application)"
+msgstr "持久（不透明，每个用户和应用程序对应一个）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__phone
+msgid "Phone"
+msgstr "电话"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid "Private Key"
+msgstr "私钥"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__private_key_pem
+msgid "Private Key (PEM)"
+msgstr "私钥 (PEM)"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_search
+msgid "Problems"
+msgstr "问题"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_base_url
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Public Base URL"
+msgstr "公共基础 URL"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_key__private_key_pem
+msgid "RSA private key, unencrypted PEM. Leave empty to generate a new key."
+msgstr "RSA 私钥，未加密的 PEM 格式。留空则生成新密钥。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__key_transport_algorithm__http://www_w3_org/2001/04/xmlenc#rsa-oaep-mgf1p
+msgid "RSA-OAEP (MGF1 with SHA-1, widest support)"
+msgstr "RSA-OAEP（MGF1 使用 SHA-1，支持最广泛）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__key_transport_algorithm__http://www_w3_org/2009/xmlenc11#rsa-oaep
+msgid "RSA-OAEP (SHA-256, MGF1 with SHA-256)"
+msgstr "RSA-OAEP（SHA-256，MGF1 使用 SHA-256）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__signature_algorithm__http://www_w3_org/2001/04/xmldsig-more#rsa-sha256
+msgid "RSA-SHA256"
+msgstr "RSA-SHA256"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__signature_algorithm__http://www_w3_org/2001/04/xmldsig-more#rsa-sha384
+msgid "RSA-SHA384"
+msgstr "RSA-SHA384"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__signature_algorithm__http://www_w3_org/2001/04/xmldsig-more#rsa-sha512
+msgid "RSA-SHA512"
+msgstr "RSA-SHA512"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_session__session_key
+msgid ""
+"Random identifier of the Odoo browser session the sign-in happened in. Ties"
+" together the applications a single logout has to reach."
+msgstr "进行登录的 Odoo 浏览器会话的随机标识符。用于关联单点登出需要通知到的各个应用程序。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__reauthenticated
+msgid "Reauthenticated"
+msgstr "已重新认证"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_logout__state__new
+msgid "Received"
+msgstr "已接收"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_acs__index
+msgid "Referenced by requests as AssertionConsumerServiceIndex."
+msgstr "请求通过 AssertionConsumerServiceIndex 引用此值。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__name_id_format_strict
+msgid "Refuse Other NameID Formats"
+msgstr "拒绝其他 NameID 格式"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.actions.act_window,help:odoo_saml_provider.action_saml_idp_service_provider
+msgid ""
+"Register the applications that sign users in through this Odoo, by hand or"
+" from their SAML metadata."
+msgstr "手动或通过 SAML 元数据注册使用此 Odoo 进行用户登录的应用程序。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__require_signed_requests
+msgid ""
+"Reject authentication requests that are not signed. Logout messages must"
+" always be signed."
+msgstr "拒绝未签名的认证请求。登出消息始终必须签名。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_want_authn_requests_signed
+msgid ""
+"Reject unsigned authentication requests from every service provider and"
+" announce this in the metadata (WantAuthnRequestsSigned)."
+msgstr "拒绝任何服务提供商的未签名认证请求，并在元数据中公布此要求 (WantAuthnRequestsSigned)。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__relay_state
+msgid "Relay State"
+msgstr "RelayState"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__default_relay_state
+msgid "RelayState sent with IdP-initiated sign-ins."
+msgstr "随 IdP 发起的登录一起发送的 RelayState。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__request_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__request_id
+msgid "Request"
+msgstr "请求"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Requests from the Application"
+msgstr "来自应用程序的请求"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_res_config_settings__saml_idp_want_authn_requests_signed
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__require_signed_requests
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "Require Signed Authentication Requests"
+msgstr "要求认证请求必须签名"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid ""
+"Responses are only ever delivered to the assertion consumer services listed"
+" here,\n"
+"                                using the HTTP-POST binding."
+msgstr "响应只会使用 HTTP-POST 绑定发送到此处列出的断言消费者服务。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_acs__url
+msgid "Responses are only ever sent to URLs registered here."
+msgstr "响应只会发送到此处注册的 URL。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Responses to the Application"
+msgstr "发往应用程序的响应"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__return_url
+msgid "Return Url"
+msgstr "返回 URL"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.error_page
+msgid ""
+"Return to the application and try again. If the problem persists, contact"
+" your administrator."
+msgstr "请返回应用程序并重试。如果问题仍然存在，请联系您的管理员。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_logout__state__running
+msgid "Running"
+msgstr "进行中"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_acs
+msgid "SAML Assertion Consumer Service"
+msgstr "SAML 断言消费者服务"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_attribute
+msgid "SAML Attribute Mapping"
+msgstr "SAML 属性映射"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_flow_mixin
+msgid "SAML Flow State"
+msgstr "SAML 流程状态"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_event
+msgid "SAML IdP Audit Event"
+msgstr "SAML IdP 审计事件"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_key
+msgid "SAML IdP Signing Key"
+msgstr "SAML IdP 签名密钥"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_provider
+msgid "SAML Identity Provider"
+msgstr "SAML 身份提供商"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_pending
+msgid "SAML Pending Sign-In"
+msgstr "SAML 待处理登录"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_name_id
+msgid "SAML Persistent Name Identifier"
+msgstr "SAML 持久名称标识符"
+
+#. module: odoo_saml_provider
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_root
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "SAML Provider"
+msgstr "SAML 提供商"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_settings
+msgid "SAML Provider Settings"
+msgstr "SAML 提供商设置"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_service_provider
+msgid "SAML Service Provider"
+msgstr "SAML 服务提供商"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_session
+msgid "SAML Session"
+msgstr "SAML 会话"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_saml_idp_logout
+msgid "SAML Single Logout"
+msgstr "SAML 单点登出"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_attribute__name
+msgid ""
+"SAML attribute Name, e.g. urn:oid:0.9.2342.19200300.100.1.3 or 'email'."
+msgstr "SAML 属性的 Name，例如 urn:oid:0.9.2342.19200300.100.1.3 或 'email'。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__digest_algorithm__http://www_w3_org/2001/04/xmlenc#sha256
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__fingerprint
+msgid "SHA-256 Fingerprint"
+msgstr "SHA-256 指纹"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__digest_algorithm__http://www_w3_org/2001/04/xmldsig-more#sha384
+msgid "SHA-384"
+msgstr "SHA-384"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__digest_algorithm__http://www_w3_org/2001/04/xmlenc#sha512
+msgid "SHA-512"
+msgstr "SHA-512"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid ""
+"Save without key material to generate a new RSA key with a self-signed"
+" certificate,\n"
+"                        or paste an existing key pair below."
+msgstr "不填写密钥材料直接保存，即可生成新的 RSA 密钥和自签名证书；也可以在下方粘贴现有的密钥对。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Select at least one group that may sign in."
+msgstr "请至少选择一个可以登录的群组。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__session_lifetime
+msgid ""
+"Sent as SessionNotOnOrAfter: the service provider must end its session by"
+" then. 0 sends no limit."
+msgstr "作为 SessionNotOnOrAfter 发送：服务提供商最迟必须在该时间结束其会话。0 表示不发送限制。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__sequence
+msgid "Sequence"
+msgstr "序列"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_allow_http
+msgid "Serve the SAML endpoints without https. For local development only."
+msgstr "在不使用 https 的情况下提供 SAML 端点。仅用于本地开发。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__sp_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__sp_id
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_search
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_search
+msgid "Service Provider"
+msgstr "服务提供商"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_service_provider
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_service_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_list
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_search
+msgid "Service Providers"
+msgstr "服务提供商"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__session_ids
+msgid "Session"
+msgstr "会话"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__session_count
+msgid "Session Count"
+msgstr "会话数量"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__session_index
+msgid "Session Index"
+msgstr "会话索引"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__session_indexes
+msgid "Session Indexes"
+msgstr "会话索引列表"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__session_key
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__session_key
+msgid "Session Key"
+msgstr "会话键"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__session_lifetime
+msgid "Session Lifetime (hours)"
+msgstr "会话有效期（小时）"
+
+#. module: odoo_saml_provider
+#: model:ir.model.constraint,message:odoo_saml_provider.constraint_saml_idp_session_session_index_uniq
+msgid "Session indexes are unique."
+msgstr "会话索引必须唯一。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_session
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_session
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_list
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_list
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_search
+msgid "Sessions"
+msgstr "会话"
+
+#. module: odoo_saml_provider
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_settings
+msgid "Settings"
+msgstr "设置"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__sign_assertion
+msgid "Sign Assertion"
+msgstr "对断言签名"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__sign_response
+msgid "Sign Response"
+msgstr "对响应签名"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "Sign in again"
+msgstr "重新登录"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "Sign in again?"
+msgstr "重新登录？"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Sign the response, the assertion, or both."
+msgstr "请对响应、断言或两者进行签名。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid ""
+"Sign with this key from now on? Service providers must already know its"
+" certificate."
+msgstr "从现在起使用此密钥签名？服务提供商必须已经知道其证书。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__sso
+msgid "Sign-in"
+msgstr "登录"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__sso_denied
+msgid "Sign-in denied"
+msgstr "登录被拒绝"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.error_page
+msgid "Sign-in problem"
+msgstr "登录出现问题"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_event__event_type__sso_error
+msgid "Sign-in request rejected"
+msgstr "登录请求被驳回"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__signature_algorithm
+msgid "Signature Algorithm"
+msgstr "签名算法"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_list
+msgid "Signed In"
+msgstr "登录时间"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Signing & Encryption"
+msgstr "签名与加密"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__signing_certificates
+msgid "Signing Certificates"
+msgstr "签名证书"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid "Signing Key"
+msgstr "签名密钥"
+
+#. module: odoo_saml_provider
+#: model:ir.actions.act_window,name:odoo_saml_provider.action_saml_idp_key
+#: model:ir.ui.menu,name:odoo_saml_provider.menu_saml_idp_key
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_list
+msgid "Signing Keys"
+msgstr "签名密钥"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.post_form
+msgid "Signing in…"
+msgstr "正在登录…"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "Signing key %s"
+msgstr "签名密钥 %s"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Single Logout"
+msgstr "单点登出"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__slo_binding
+msgid "Single Logout Binding"
+msgstr "单点登出绑定"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__slo_response_url
+msgid "Single Logout Response URL"
+msgstr "单点登出响应 URL"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__slo_url
+msgid "Single Logout URL"
+msgstr "单点登出 URL"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "Single Logout URL %(url)s %(problem)s."
+msgstr "单点登出 URL %(url)s 无效：%(problem)s。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__source
+msgid "Source"
+msgstr "来源"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__sp_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_attribute__sp_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__sp_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__sp_id
+msgid "Sp"
+msgstr "服务提供商"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_base_url
+msgid ""
+"Stable https URL of this Odoo as service providers reach it, e.g."
+" https://odoo.example.com. All SAML endpoints are published below it. Leave"
+" empty to fall back to web.base.url — note that Odoo rewrites web.base.url"
+" when an administrator logs in through another address unless"
+" web.base.url.freeze is set, which would silently change every published"
+" endpoint."
+msgstr ""
+"服务提供商访问此 Odoo 所用的稳定 https URL，例如 https://odoo.example.com。所有 SAML 端点都发布在该"
+" URL 之下。留空则使用 web.base.url——请注意，除非设置了"
+" web.base.url.freeze，否则当管理员通过其他地址登录时，Odoo 会改写"
+" web.base.url，这会在没有任何提示的情况下更改所有已发布的端点。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid ""
+"Stable https address of this Odoo. Every SAML endpoint is published below"
+" it."
+msgstr "此 Odoo 的稳定 https 地址。所有 SAML 端点都发布在该地址之下。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__state
+msgid "State"
+msgstr "状态"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__subject
+msgid "Subject"
+msgstr "主体"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Subject & Attributes"
+msgstr "主体与属性"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__subject_name_id
+msgid "Subject Name"
+msgstr "主体的 NameID"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The assertion lifetime must be between 60 and 3600 seconds."
+msgstr "断言有效期必须介于 60 和 3600 秒之间。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "The certificate does not belong to the private key."
+msgstr "证书与私钥不匹配。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/settings.py:0
+msgid "The clock skew must be between 0 and 600 seconds."
+msgstr "时钟偏差必须介于 0 和 600 秒之间。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/settings.py:0
+msgid "The entity ID is limited to 1024 characters."
+msgstr "实体 ID 最多 1024 个字符。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The entity ID must be 1-1024 characters without surrounding spaces."
+msgstr "实体 ID 必须为 1-1024 个字符，且首尾不能有空格。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_entity_id
+msgid ""
+"The identity provider's SAML entityID. Leave empty to use <base"
+" URL>/saml/idp/metadata. Service providers store this value; do not change"
+" it once applications are connected."
+msgstr ""
+"身份提供商的 SAML entityID。留空则使用 <base"
+" URL>/saml/idp/metadata。服务提供商会存储此值；连接应用程序后请勿更改。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The metadata could not be read: %s"
+msgstr "无法读取元数据：%s"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/metadata_import.py:0
+msgid "The metadata describes %(found)s, not %(expected)s."
+msgstr "元数据描述的是 %(found)s，而不是 %(expected)s。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The metadata holds an unreadable certificate: %s"
+msgstr "元数据包含无法读取的证书：%s"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid ""
+"The metadata lists no assertion consumer service with the HTTP-POST binding,"
+" which is the only one this identity provider answers on."
+msgstr "元数据中未列出使用 HTTP-POST 绑定的断言消费者服务，而此身份提供商仅通过该绑定进行响应。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/settings.py:0
+msgid "The number of days events are kept cannot be negative."
+msgstr "事件保留天数不能为负数。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_key__signing
+msgid ""
+"The one key that signs responses, assertions, logout messages and metadata."
+" Every other active key is only published in the metadata, so that service"
+" providers can learn a new key before it starts signing."
+msgstr "用于对响应、断言、登出消息和元数据签名的唯一密钥。其他所有启用的密钥仅在元数据中发布，以便服务提供商在新密钥开始用于签名之前就能获知该密钥。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__entity_id
+msgid ""
+"The service provider's SAML entityID, exactly as it appears as Issuer in its"
+" requests."
+msgstr "服务提供商的 SAML entityID，必须与其请求中作为 Issuer 出现的值完全一致。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/service_provider.py:0
+msgid "The session lifetime cannot be negative."
+msgstr "会话有效期不能为负数。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid ""
+"The signing key cannot be archived. Switch signing to another key first."
+msgstr "签名密钥不能归档。请先将签名切换到其他密钥。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid ""
+"The signing key cannot be deleted. Switch signing to another key first."
+msgstr "签名密钥不能删除。请先将签名切换到其他密钥。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.error_page
+msgid "The single sign-on request could not be processed"
+msgstr "无法处理单点登录请求"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_pending__reauthenticated
+msgid "The user was sent to the login form to honour ForceAuthn."
+msgstr "为满足 ForceAuthn，用户已被引导至登录表单。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.constraint,message:odoo_saml_provider.constraint_saml_idp_acs_sp_url_uniq
+msgid "This URL is already registered for the service provider."
+msgstr "此 URL 已为该服务提供商注册。"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/key.py:0
+msgid "This certificate has expired."
+msgstr "此证书已过期。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_list
+msgid "Time"
+msgstr "时间"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__tz
+msgid "Timezone"
+msgstr "时区"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_flow_mixin__token_hash
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__token_hash
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_pending__token_hash
+msgid "Token Hash"
+msgstr "令牌哈希"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid ""
+"Tolerated clock difference to service providers in seconds (default 120)."
+msgstr "与服务提供商之间允许的时钟偏差，以秒为单位（默认 120）。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_res_config_settings__saml_idp_clock_skew
+msgid ""
+"Tolerated clock difference to service providers. 0 uses the default of 120"
+" seconds."
+msgstr "与服务提供商之间允许的时钟偏差。0 表示使用默认值 120 秒。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_format__urn:oasis:names:tc:saml:2_0:nameid-format:transient
+msgid "Transient (new for every login)"
+msgstr "临时（每次登录时重新生成）"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_event_search
+msgid "Type"
+msgstr "类型"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__name_format__urn:oasis:names:tc:saml:2_0:attrname-format:uri
+msgid "URI"
+msgstr "URI"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_acs__url
+msgid "URL"
+msgstr "URL"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__name_format__urn:oasis:names:tc:saml:2_0:attrname-format:unspecified
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_format__urn:oasis:names:tc:saml:1_1:nameid-format:unspecified
+msgid "Unspecified"
+msgstr "未指定"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__name_id_source
+msgid "Unspecified NameID Value"
+msgstr "“未指定”格式的 NameID 值"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_metadata_import__sp_id
+msgid "Update Service Provider"
+msgstr "更新服务提供商"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "Update from Metadata"
+msgstr "从元数据更新"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_key_form
+msgid "Use for Signing"
+msgstr "用于签名"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__signing
+msgid "Used for Signing"
+msgstr "用于签名"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_acs__is_default
+msgid "Used when a request names no endpoint."
+msgstr "当请求未指定端点时使用。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__name_id_format
+msgid "Used when the request does not ask for a specific format."
+msgstr "当请求未要求特定格式时使用。"
+
+#. module: odoo_saml_provider
+#: model:ir.model,name:odoo_saml_provider.model_res_users
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__user_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_logout__user_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__user_id
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_session__user_id
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_session_search
+msgid "User"
+msgstr "用户"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__user_agent
+msgid "User Agent"
+msgstr "用户代理"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_attribute__source__user_id
+#: model:ir.model.fields.selection,name:odoo_saml_provider.selection__saml_idp_service_provider__name_id_source__user_id
+msgid "User ID"
+msgstr "用户 ID"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__not_before
+msgid "Valid From"
+msgstr "有效期开始"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_key__not_after
+msgid "Valid Until"
+msgstr "有效期结束"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_name_id__value
+msgid "Value"
+msgstr "值"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__name_id_source
+msgid ""
+"What an 'unspecified' NameID contains. The e-mail address is the login,"
+" never the e-mail of the contact, which users can change themselves; a user"
+" whose login is no address cannot sign in with it."
+msgstr ""
+"“未指定”格式的 NameID"
+" 所包含的内容。电子邮件地址是指登录名，绝不是联系人的电子邮件，因为用户可以自行更改后者；如果用户的登录名不是电子邮件地址，则无法以此方式登录。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__slo_url
+msgid ""
+"Where logout requests are sent. Leave empty if the application has no SLO."
+" Single logout also needs the application's signing certificate."
+msgstr "登出请求的发送地址。如果应用程序不支持 SLO，请留空。单点登出还需要应用程序的签名证书。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__slo_response_url
+msgid ""
+"Where logout responses are sent, when it differs from the Single Logout URL."
+msgstr "登出响应的发送地址（如果与单点登出 URL 不同）。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_service_provider__access_mode
+msgid "Who May Sign In"
+msgstr "谁可以登录"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__encryption_certificate
+msgid "X.509 certificate (PEM) assertions are encrypted to."
+msgstr "用于加密断言的 X.509 证书 (PEM)。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_key__certificate_pem
+msgid ""
+"X.509 certificate for the private key. Leave empty to generate a self-signed"
+" certificate."
+msgstr "私钥对应的 X.509 证书。留空则生成自签名证书。"
+
+#. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_service_provider__signing_certificates
+msgid ""
+"X.509 certificates (PEM, one or more) the service provider signs its"
+" requests with."
+msgstr "服务提供商用于对其请求签名的 X.509 证书（PEM，一个或多个）。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.logout_page
+msgid "You are logged out of Odoo"
+msgstr "您已登出 Odoo"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.post_form
+msgid "Your browser does not run JavaScript. Press the button to continue."
+msgstr "您的浏览器未运行 JavaScript。请点击按钮继续。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "Your current Odoo session will be ended for this."
+msgstr "为此将结束您当前的 Odoo 会话。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.reauth_page
+msgid "asks you to sign in again."
+msgstr "要求您重新登录。"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_metadata_import_form
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "e.g. Nextcloud"
+msgstr "例如 Nextcloud"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "https://app.example.com/saml/acs"
+msgstr "https://app.example.com/saml/acs"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "https://app.example.com/saml/metadata"
+msgstr "https://app.example.com/saml/metadata"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.view_saml_idp_service_provider_form
+msgid "https://app.example.com/saml/slo"
+msgstr "https://app.example.com/saml/slo"
+
+#. module: odoo_saml_provider
+#: model_terms:ir.ui.view,arch_db:odoo_saml_provider.res_config_settings_view_form
+msgid "https://odoo.example.com"
+msgstr "https://odoo.example.com"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "it must be an absolute http(s) URL"
+msgstr "必须是绝对的 http(s) URL"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "it must not contain a query string or fragment"
+msgstr "不得包含查询字符串或片段"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "it must use https"
+msgstr "必须使用 https"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "must be an absolute http(s) URL"
+msgstr "必须是绝对的 http(s) URL"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "must not contain a fragment"
+msgstr "不得包含片段"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid "the URL is empty"
+msgstr "URL 为空"

@@ -207,7 +207,10 @@ class SamlIdpServiceProvider(models.Model):
             for url in (sp.slo_url, sp.slo_response_url):
                 problem = url and endpoint_problem(url)
                 if problem:
-                    raise ValidationError(self.env._("Single Logout URL %(url)s %(problem)s.", url=url, problem=problem))
+                    raise ValidationError(self.env._(
+                        "Single Logout URL %(url)s %(problem)s.",
+                        url=url, problem=self.env["saml_idp.provider"]._problem_texts().get(problem, problem),
+                    ))
 
     @api.constrains("signing_certificates", "encryption_certificate", "encrypt_assertion")
     def _check_certificates(self):
@@ -432,7 +435,10 @@ class SamlIdpAcs(models.Model):
         for acs in self:
             problem = endpoint_problem(acs.url)
             if problem:
-                raise ValidationError(self.env._("ACS URL %(url)s %(problem)s.", url=acs.url, problem=problem))
+                raise ValidationError(self.env._(
+                    "ACS URL %(url)s %(problem)s.",
+                    url=acs.url, problem=self.env["saml_idp.provider"]._problem_texts().get(problem, problem),
+                ))
 
     @api.constrains("index", "is_default", "sp_id")
     def _check_index_and_default(self):

@@ -83,6 +83,10 @@ Fix bugs on `18.0` and merge forward.
   SP metadata.
 - **Audit log** of sign-ins, refusals and logouts with IP address and user
   agent; entries are deleted after 180 days (configurable).
+- **Translations** of the administration and of the pages users see: Arabic,
+  Brazilian Portuguese, Chinese (simplified), Dutch, French, German, Italian,
+  Polish, Spanish and Turkish. The reason for a refusal on the error page is in
+  English. The translations were not reviewed by native speakers.
 
 ## What is not implemented
 
