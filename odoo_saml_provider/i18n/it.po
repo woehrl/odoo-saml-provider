@@ -511,6 +511,13 @@ msgid "ID of the LogoutRequest the IdP is waiting an answer for."
 msgstr "ID della LogoutRequest per cui l'IdP attende una risposta."
 
 #. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__initiator_request_id
+msgid "ID of the LogoutRequest; a second request with it is refused."
+msgstr ""
+"ID della LogoutRequest; una seconda richiesta con lo stesso ID viene"
+" rifiutata."
+
+#. module: odoo_saml_provider
 #: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__ip_address
 msgid "IP Address"
 msgstr "Indirizzo IP"
@@ -1756,6 +1763,16 @@ msgstr "deve essere un URL http(s) assoluto"
 #: code:addons/odoo_saml_provider/models/provider.py:0
 msgid "must not contain a fragment"
 msgstr "non deve contenere un frammento"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid ""
+"must use https (plain http is accepted only while Allow Plain HTTP is on in"
+" the settings)"
+msgstr ""
+"deve usare https (http non crittografato è accettato solo finché Consenti"
+" HTTP non crittografato è attivo nelle impostazioni)"
 
 #. module: odoo_saml_provider
 #. odoo-python
