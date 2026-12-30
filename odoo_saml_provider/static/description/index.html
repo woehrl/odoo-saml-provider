@@ -1,0 +1,150 @@
+<section class="container py-5">
+    <div class="text-center">
+        <h1 style="color:#875A7B; font-weight:700;">One Odoo login for all your SAML applications</h1>
+        <p class="lead mt-3">
+            This module turns Odoo into a SAML 2.0 identity provider.
+            Applications that support SAML send their users to Odoo to sign in.
+        </p>
+        <p class="text-muted">Free and open source (LGPL-3). Odoo Community and Enterprise, on your own server or on Odoo.sh.</p>
+        <img class="img-fluid mt-3" src="flow.png" alt="The application sends the user to Odoo, the user signs in, the application receives a signed assertion"/>
+    </div>
+</section>
+
+<section class="container py-4">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <h4 style="color:#875A7B;">One account per person</h4>
+            <p>People use the Odoo login they already have. Deactivate the user in Odoo, and signing in through Odoo stops for every application.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <h4 style="color:#875A7B;">You decide who gets in</h4>
+            <p>Per application: internal users only, all users including portal, or the members of chosen Odoo groups.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+            <h4 style="color:#875A7B;">Signed and, if you want, encrypted</h4>
+            <p>Responses and assertions are signed with RSA and SHA-256, SHA-384 or SHA-512. Assertions can be encrypted for the application.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Import the metadata, and the application is registered</h2>
+    <p class="text-center">Paste the SAML metadata of the application, or fill in the form by hand. Responses only go to the addresses registered here.</p>
+    <img class="img-fluid border" src="screenshot_application.png" alt="Form of a registered application"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">All applications at a glance</h2>
+    <p class="text-center">Each application has its own rules for access, signatures and logout.</p>
+    <img class="img-fluid border" src="screenshot_applications.png" alt="List of registered applications"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Send only what the application needs</h2>
+    <p class="text-center">Choose the attributes per application: login, e-mail, name, language, company, groups or fixed values.</p>
+    <img class="img-fluid border" src="screenshot_attributes.png" alt="Attributes sent to an application"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Replace signing keys without downtime</h2>
+    <p class="text-center">The first key is created during installation. The metadata can announce the next certificate before you switch to it.</p>
+    <img class="img-fluid border" src="screenshot_keys.png" alt="Signing keys"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Few settings</h2>
+    <p class="text-center">The public address of your Odoo is the only one you need to enter.</p>
+    <img class="img-fluid border" src="screenshot_settings.png" alt="Settings of the identity provider"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">See what happened</h2>
+    <p class="text-center">The audit log records sign-ins, refusals and logouts with IP address and browser. Entries are deleted after 180 days, or after the period you set.</p>
+    <img class="img-fluid border" src="screenshot_events.png" alt="Audit log"/>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Features</h2>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <ul>
+                <li>Sign-in started by the application or from Odoo</li>
+                <li>Requests over HTTP-Redirect and HTTP-POST, responses over HTTP-POST</li>
+                <li>Signed requests, required per application or for all</li>
+                <li>Signed responses and assertions, optional encryption</li>
+                <li>Name identifiers: unspecified, e-mail address, persistent, transient</li>
+                <li>Applications can ask for a fresh sign-in</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <ul>
+                <li>Single Logout across the applications of one Odoo session</li>
+                <li>Signed metadata, import of application metadata</li>
+                <li>Signing keys created in Odoo and replaced without downtime</li>
+                <li>Session lifetime per application</li>
+                <li>Audit log</li>
+                <li>User interface in English and ten more languages: Arabic, Chinese (simplified), Dutch, French, German, Italian, Polish, Portuguese (Brazil), Spanish, Turkish</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Setup in three steps</h2>
+    <div class="row mt-3">
+        <div class="col-md-4 mb-3">
+            <h4>1. Prepare</h4>
+            <p>Install this module. A first signing key is created. Enter the public https address of your Odoo in the settings.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h4>2. Register</h4>
+            <p>Import the metadata of your application and choose who may sign in.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+            <h4>3. Connect</h4>
+            <p>Give the application your metadata address:<br/><code>https://your-odoo/saml/idp/metadata</code></p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">What you need, and what it does not do</h2>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <h4>Requirements</h4>
+            <ul>
+                <li>Odoo on your own server or on Odoo.sh. Odoo Online does not accept modules with Python code.</li>
+                <li>No additional Python packages</li>
+                <li>HTTPS. Behind a reverse proxy, set <code>proxy_mode = True</code></li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h4>Not included</h4>
+            <ul>
+                <li>Signing in to Odoo with an external account. This module works the other way round.</li>
+                <li>OpenID Connect and OAuth 2.0</li>
+                <li>Artifact binding and SOAP back-channel</li>
+                <li>Encrypted name identifiers</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container py-4">
+    <h2 class="text-center" style="color:#875A7B;">Questions</h2>
+    <h5 class="mt-4">Has it been tested with my application?</h5>
+    <p>The module was checked with the independent SAML library pysaml2, not yet with a commercial application. Try yours on a staging system first, and write to us if something does not work.</p>
+    <h5 class="mt-4">Does the module send data to an outside service?</h5>
+    <p>No. Only the applications you register receive data, limited to the attributes you choose.</p>
+    <h5 class="mt-4">Can portal users sign in to an application?</h5>
+    <p>Yes, if you allow it for that application.</p>
+    <h5 class="mt-4">Which e-mail address does an application receive?</h5>
+    <p>The login of the user. Users can change the address of their contact themselves, so that one is never passed on as their identity.</p>
+    <h5 class="mt-4">Does two-factor authentication in Odoo still apply?</h5>
+    <p>Yes, the sign-in is Odoo's own. The application is not told that a second factor was used.</p>
+</section>
+
+<section class="container py-5 text-center">
+    <h2 style="color:#875A7B;">Contact</h2>
+    <p>Questions, a bug, or help with connecting an application: <a href="mailto:fw@woehrl.biz">fw@woehrl.biz</a></p>
+</section>

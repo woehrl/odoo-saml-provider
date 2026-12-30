@@ -34,14 +34,15 @@ One branch per Odoo series, as usual for Odoo modules:
 | `20.0` | 20.0 | 3.12 – 3.14 |
 
 The Python and XML sources are identical on all branches; `compat.py` hides the
-API differences. Only `__manifest__.py` and the access-rights file differ.
+API differences. Only `__manifest__.py`, the access-rights file and the
+screenshots of the store page differ.
 Fix bugs on `18.0` and merge forward.
 
 ## Installation
 
 1. Put this repository on Odoo's addons path (it contains the module folder
    `odoo_saml_provider`) and check out the branch for your Odoo series.
-2. Install **Odoo SAML Provider** from Apps. A first signing key is generated.
+2. Install **SAML Identity Provider** from Apps. A first signing key is generated.
 3. *Settings → SAML Provider → Settings*: set the **Public Base URL**
    (e.g. `https://odoo.example.com`).
 4. Give the application your metadata URL: `https://odoo.example.com/saml/idp/metadata`.
@@ -145,6 +146,8 @@ and holds the draft workflow.
 Further reading: `docs/architecture.md`, `docs/security.md`, `docs/ci.md`.
 
 ## Support
+
+Questions, or help with the setup: [fw@woehrl.biz](mailto:fw@woehrl.biz).
 
 If this module is useful to you, you can support its development:
 

@@ -31,6 +31,10 @@ Start with `README.md`, `docs/architecture.md` and `docs/security.md`.
   `TypeError`). `pytest`, ruff, bandit and the Odoo suite pass (33 tests on
   18.0 and 19.0, 35 on 20.0). An installed module needs an update (`-u`): two
   columns of `saml_idp.logout` get an index.
+- **Store page** (`static/description/index.html`, English, for the Odoo Apps
+  store): images from the module only, links only to `mailto:` addresses. The
+  screenshots show demo data of the branch's own series; do not overwrite them
+  when merging forward.
 - **No CI yet, on purpose.** Do not add `.github/workflows/` unless asked;
   the plan and the draft workflow are in `docs/ci.md`.
 
@@ -61,7 +65,8 @@ behaviour: stop, explain the conflict concretely, and wait for a decision.
 ## Branches
 
 `18.0`, `19.0`, `20.0` — one per Odoo series, identical sources. Only
-`__manifest__.py` (version) and the access file differ
+`__manifest__.py` (version), the screenshots in `static/description/` and the
+access file differ
 (`security/ir.model.access.csv` on 18/19, `security/ir.access.csv` on 20).
 Version differences in Python belong in `compat.py`, nowhere else. Change
 `18.0` first, then merge forward.
