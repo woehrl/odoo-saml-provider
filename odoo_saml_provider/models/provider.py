@@ -123,6 +123,9 @@ class SamlIdpProvider(models.AbstractModel):
             "it must use https": self.env._("it must use https"),
             "must be an absolute http(s) URL": self.env._("must be an absolute http(s) URL"),
             "must not contain a fragment": self.env._("must not contain a fragment"),
+            "must use https (plain http is accepted only while Allow Plain HTTP is on in the settings)": self.env._(
+                "must use https (plain http is accepted only while Allow Plain HTTP is on in the settings)"
+            ),
         }
 
     @api.model
