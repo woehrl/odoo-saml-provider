@@ -9,12 +9,28 @@ A service provider (SP) is trusted only through its record in
   service registered for the SP, matched as an exact string (or by registered
   index). A request naming any other location is refused with an error page;
   nothing is ever sent to a URL taken from a request.
+- **Endpoints are https.** An assertion consumer service or single logout URL
+  with plain http can be saved only while *Allow Plain HTTP* is on (local
+  development): the browser carries assertions and logout messages there. An
+  endpoint saved while it was on stays as it is when the setting is switched
+  off; check the registered URLs then.
+- **RelayState of an IdP-initiated sign-in** is the *Default RelayState* of
+  the application and nothing else. A `RelayState` parameter in the link is
+  ignored: many applications open the RelayState as a URL after sign-in, so a
+  prepared link could send a freshly signed-in user to any address.
 - **Who signed a message.** Signatures are verified against the certificates
   registered for the SP. `ds:KeyInfo` inside a message is ignored. Certificate
   validity dates are not evaluated — in SAML the certificate only transports
   the key, and trust comes from the administrator registering it.
 - **Logout messages must be signed.** Unsigned logout requests and responses
   are refused, so a third-party page cannot log users out.
+- **A logout request is acted on once.** A second request with the same ID
+  from the same application is refused with an error page. A copy of a signed
+  request, from a browser history or a proxy log, would otherwise be good for
+  as long as it counts as fresh (five minutes plus clock skew), in any
+  browser, and would make the IdP forget the user's application sessions. The
+  IdP recognises the repetition by its record of the logout, which it keeps
+  for 75 minutes.
 - **Authentication requests** may be unsigned unless *Require Signed
   Authentication Requests* is set for the SP or globally. If a request is
   signed and the SP has certificates, the signature must verify.
@@ -120,6 +136,14 @@ applications connected to production. Create a new key on the copy, switch
 signing to it and archive the copied one before giving anybody access; the
 copy's sign-ins then fail at the production applications, as they should.
 
+## Pages of the identity provider
+
+The error page, the sign-in-again page and the logout result are sent with
+`X-Frame-Options: DENY` and `Content-Security-Policy: frame-ancestors 'none'`,
+and are never cached. A page that embedded the sign-in-again page invisibly
+could otherwise make a user press the button that ends the Odoo session. The
+self-submitting form of the HTTP-POST binding carries no such header.
+
 ## Transport
 
 - All endpoints refuse plain http unless *Allow Plain HTTP* is enabled. Behind
@@ -138,6 +162,10 @@ copy's sign-ins then fail at the production applications, as they should.
   Without it, anybody can make a registered application's unsigned requests
   pile up as pending sign-ins (kept for 15 minutes, deleted by the daily
   cleanup) and as audit events; requiring signed requests closes that.
+  The metadata document is signed once per state of settings and keys and
+  then served from a cache (per worker process). An error that is reported to
+  an application, however, is signed for every request, also for an unsigned
+  one: that costs a signature with the private key each time.
 - Second factors: the authentication context is always password-based, also
   for users who signed in with Odoo's two-factor authentication.
 - Unsigned authentication requests can be replayed or forged by anyone; they
