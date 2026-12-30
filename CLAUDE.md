@@ -19,7 +19,7 @@ Start with `README.md`, `docs/architecture.md` and `docs/security.md`.
   production database.
 - **The protocol core is verified**: `pytest` (111 tests), ruff, bandit and
   pip-audit pass.
-- **Changed after a review (2026-12-30), Odoo tests not run since**: the
+- **Changed after a review (2026-12-30)**: the
   module's own pages forbid framing (`_page()` in the controller: use it for
   every new page); a logout request is acted on once (recognised by the record
   of the logout it started, see `saml_idp.logout._gc_expired`); the metadata
@@ -28,8 +28,9 @@ Start with `README.md`, `docs/architecture.md` and `docs/security.md`.
   one only; ACS and SLO URLs must be https unless *Allow Plain HTTP* is on;
   an absent RelayState is passed on as `None`, never as the `False` a flow
   record gives (it ended a logout answer over the redirect binding in a
-  `TypeError`). `pytest`, ruff and bandit pass. The Odoo suite (now 34 tests)
-  has to be run on 18.0, 19.0 and 20.0 before anything is built on this.
+  `TypeError`). `pytest`, ruff, bandit and the Odoo suite pass (33 tests on
+  18.0 and 19.0, 35 on 20.0). An installed module needs an update (`-u`): two
+  columns of `saml_idp.logout` get an index.
 - **No CI yet, on purpose.** Do not add `.github/workflows/` unless asked;
   the plan and the draft workflow are in `docs/ci.md`.
 

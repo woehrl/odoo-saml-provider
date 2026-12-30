@@ -494,6 +494,11 @@ msgid "ID of the LogoutRequest the IdP is waiting an answer for."
 msgstr "IdP 正在等待响应的 LogoutRequest 的 ID。"
 
 #. module: odoo_saml_provider
+#: model:ir.model.fields,help:odoo_saml_provider.field_saml_idp_logout__initiator_request_id
+msgid "ID of the LogoutRequest; a second request with it is refused."
+msgstr "LogoutRequest 的 ID；使用相同 ID 的第二个请求会被拒绝。"
+
+#. module: odoo_saml_provider
 #: model:ir.model.fields,field_description:odoo_saml_provider.field_saml_idp_event__ip_address
 msgid "IP Address"
 msgstr "IP 地址"
@@ -1676,6 +1681,14 @@ msgstr "必须是绝对的 http(s) URL"
 #: code:addons/odoo_saml_provider/models/provider.py:0
 msgid "must not contain a fragment"
 msgstr "不得包含片段"
+
+#. module: odoo_saml_provider
+#. odoo-python
+#: code:addons/odoo_saml_provider/models/provider.py:0
+msgid ""
+"must use https (plain http is accepted only while Allow Plain HTTP is on in"
+" the settings)"
+msgstr "必须使用 https（仅当设置中启用了“允许明文 HTTP”时才接受明文 http）"
 
 #. module: odoo_saml_provider
 #. odoo-python
