@@ -66,7 +66,8 @@ class ResConfigSettings(models.TransientModel):
             if base_url:
                 problem = url_problem(base_url, settings.saml_idp_allow_http)
                 if problem:
-                    raise ValidationError(self.env._("Invalid public base URL: %s", problem))
+                    texts = self.env["saml_idp.provider"]._problem_texts()
+                    raise ValidationError(self.env._("Invalid public base URL: %s", texts.get(problem, problem)))
             if len(entity_id) > 1024:
                 raise ValidationError(self.env._("The entity ID is limited to 1024 characters."))
             if not 0 <= settings.saml_idp_clock_skew <= 600:

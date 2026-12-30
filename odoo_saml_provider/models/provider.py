@@ -114,6 +114,18 @@ class SamlIdpProvider(models.AbstractModel):
         )
 
     @api.model
+    def _problem_texts(self):
+        """What url_problem and endpoint_problem answer, in the administrator's language (the log gets it in English)."""
+        return {
+            "the URL is empty": self.env._("the URL is empty"),
+            "it must be an absolute http(s) URL": self.env._("it must be an absolute http(s) URL"),
+            "it must not contain a query string or fragment": self.env._("it must not contain a query string or fragment"),
+            "it must use https": self.env._("it must use https"),
+            "must be an absolute http(s) URL": self.env._("must be an absolute http(s) URL"),
+            "must not contain a fragment": self.env._("must not contain a fragment"),
+        }
+
+    @api.model
     def _ready(self):
         """(config, signing key record). Raises SAMLError when the IdP cannot operate."""
         config = self._config()
