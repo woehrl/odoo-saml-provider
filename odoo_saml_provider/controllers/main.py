@@ -28,6 +28,11 @@ _logger = logging.getLogger(__name__)
 SSO_CONTINUE = "/saml/idp/sso/continue"
 SLO_CONTINUE = "/saml/idp/slo/continue"
 _NO_STORE = [("Cache-Control", "no-cache, no-store"), ("Pragma", "no-cache")]
+# Pages the user reads or clicks on must never be shown inside a frame: a page
+# that embeds them invisibly could make the user press "Sign in again", which
+# ends the Odoo session. (Odoo sets no such header by itself.) The POST-binding
+# form is not among them: it has no button to protect and submits itself.
+_NO_FRAME = [("X-Frame-Options", "DENY"), ("Content-Security-Policy", "frame-ancestors 'none'")]
 
 
 def _provider():
@@ -52,11 +57,17 @@ def _session_key(create=False):
     return key
 
 
+def _page(template, values, status=200):
+    """Render one of the module's own pages: never cached, never framed."""
+    response = request.render(template, values, status=status)
+    response.headers.extend(_NO_STORE)
+    response.headers.extend(_NO_FRAME)
+    return response
+
+
 def _error_page(error, status=400):
     _logger.info("SAML request rejected: %s", error.message)
-    response = request.render("odoo_saml_provider.error_page", {"message": error.message}, status=status)
-    response.headers.extend(_NO_STORE)
-    return response
+    return _page("odoo_saml_provider.error_page", {"message": error.message}, status=status)
 
 
 def _require_https(provider):
@@ -86,18 +97,14 @@ def _respond(action, continue_path):
         return request.redirect("/web/login?redirect=" + quote(target, safe=""), code=303)
     if kind == "reauthenticate":
         # ForceAuthn for a signed-in user: ask before ending the session.
-        response = request.render("odoo_saml_provider.reauth_page", {
+        return _page("odoo_saml_provider.reauth_page", {
             "action_url": continue_path,
             "token": action["token"],
             "sp_name": action["sp_name"],
         })
-        response.headers.extend(_NO_STORE)
-        return response
     if kind == "done":
         if action.get("partial"):
-            response = request.render("odoo_saml_provider.logout_page", {})
-            response.headers.extend(_NO_STORE)
-            return response
+            return _page("odoo_saml_provider.logout_page", {})
         return request.redirect(action.get("return_url") or "/web/login", code=303)
     raise ValueError(f"Unknown action {kind!r}")
 
@@ -132,13 +139,18 @@ class SamlIdpController(http.Controller):
         return _respond(action, SSO_CONTINUE)
 
     @http.route("/saml/idp/initiate/<int:sp_id>", type="http", auth="public", methods=["GET"], save_session=False)
-    def initiate(self, sp_id, RelayState=None, **kw):
-        """IdP-initiated sign-in to one application."""
+    def initiate(self, sp_id, **kw):
+        """IdP-initiated sign-in to one application.
+
+        The RelayState is the one configured for the application. A value from
+        the URL is ignored: many applications use it as the address to open
+        after sign-in, so a prepared link could send the user anywhere.
+        """
         provider = _provider()
         try:
             _require_https(provider)
             sp = request.env["saml_idp.service_provider"].sudo().browse(sp_id).exists()
-            action = provider._sso_initiate(sp, RelayState)
+            action = provider._sso_initiate(sp)
         except SAMLError as exc:
             return _error_page(exc)
         return _respond(action, SSO_CONTINUE)

@@ -156,6 +156,7 @@ class TestSamlIdp(HttpCase):
     def _assert_error_page(self, response, status=400):
         self.assertEqual(response.status_code, status, response.text[:500])
         self.assertIn("could not be processed", response.text)
+        self._assert_not_framable(response)
         # Nothing is delivered anywhere: the page has no form. (Its text may
         # well name a parameter such as SAMLResponse.)
         self.assertFalse(html.fromstring(response.text).forms)
@@ -179,6 +180,13 @@ class TestSamlIdp(HttpCase):
         self.assertEqual(slo, {c.BINDING_REDIRECT: self.config.slo_url, c.BINDING_POST: self.config.slo_url})
         certificate = idp.find("md:KeyDescriptor/ds:KeyInfo/ds:X509Data/ds:X509Certificate", NS).text
         self.assertEqual(certificate, self.env["saml_idp.key"]._signing_key()._certificate_b64())
+        # The public endpoint does not sign anew for every request ...
+        self.assertEqual(self.url_open("/saml/idp/metadata").content, response.content)
+        # ... but a changed setting yields a new document.
+        compat.set_param_bool(self.env, PARAM_WANT_SIGNED, True)
+        changed = xmlutil.parse_xml(self.url_open("/saml/idp/metadata").content)
+        dsig.verify_element(changed, [self.idp_public_key])
+        self.assertEqual(changed.find("md:IDPSSODescriptor", NS).get("WantAuthnRequestsSigned"), "true")
 
     @mute_logger("odoo.addons.odoo_saml_provider.models.provider")
     def test_metadata_refused_when_misconfigured(self):
@@ -286,9 +294,15 @@ class TestSamlIdp(HttpCase):
         self.assertEqual(root.get("InResponseTo"), request_id)
         self._assert_error_page(self.url_open(continue_path, allow_redirects=False))
 
+    def _assert_not_framable(self, response):
+        """A page of the module itself: a foreign page must not be able to embed it."""
+        self.assertEqual(response.headers.get("X-Frame-Options"), "DENY")
+        self.assertIn("frame-ancestors 'none'", response.headers.get("Content-Security-Policy", ""))
+
     def _assert_reauth_page(self, response):
         self.assertEqual(response.status_code, 200, response.text[:500])
         self.assertIn("no-store", response.headers.get("Cache-Control", ""))
+        self._assert_not_framable(response)
         self.assertIn("Sign in again?", response.text)
         self.assertIn(self.sp.name, response.text)
 
@@ -510,6 +524,13 @@ class TestSamlIdp(HttpCase):
         self.assertEqual(action, SP_ACS)
         self.assertEqual(fields["RelayState"], "/dashboard")
         self.assertIsNone(root.get("InResponseTo"))
+        # A RelayState in the link is not passed on: applications open it as a URL.
+        prepared = f"/saml/idp/initiate/{self.sp.id}?RelayState=https%3A%2F%2Fevil.example.com%2F"
+        _action, fields, _root = self._saml_response(self._follow(self.url_open(prepared, allow_redirects=False)))
+        self.assertEqual(fields["RelayState"], "/dashboard")
+        self.sp.default_relay_state = False
+        _action, fields, _root = self._saml_response(self._follow(self.url_open(prepared, allow_redirects=False)))
+        self.assertNotIn("RelayState", fields)
         confirmation = root.find(".//saml:SubjectConfirmationData", NS)
         self.assertIsNone(confirmation.get("InResponseTo"))
         self._assert_error_page(self.url_open("/saml/idp/initiate/999999", allow_redirects=False))
@@ -553,7 +574,19 @@ class TestSamlIdp(HttpCase):
         # The first application asks for logout.
         logout_id, xml = self._logout_request(SP_ENTITY, first.name_id, first.name_id_format, [first.session_index])
         entry = self._send_redirect("/saml/idp/slo", "SAMLRequest", xml, "after-logout")
+        # The same request a second time (a copy from a history or a log) is
+        # refused, over either binding, while the first one is still under way ...
+        with mute_logger("odoo.addons.odoo_saml_provider.controllers.main"):
+            self._assert_error_page(self._send_redirect("/saml/idp/slo", "SAMLRequest", xml, "after-logout"))
+            self._assert_error_page(self._send_post("/saml/idp/slo", "SAMLRequest", xml))
+        self.assertEqual(
+            self.env["saml_idp.event"].search([("event_type", "=", "slo_error")], limit=1).description,
+            "This logout request was already received",
+        )
         step = self.url_open(self._local(entry), allow_redirects=False)
+        # ... and after it has started.
+        with mute_logger("odoo.addons.odoo_saml_provider.controllers.main"):
+            self._assert_error_page(self._send_redirect("/saml/idp/slo", "SAMLRequest", xml, "after-logout"))
 
         # The IdP sends the browser on to the second application ...
         message, request = self._decode_redirect_to(step, SP2_SLO)
@@ -604,6 +637,24 @@ class TestSamlIdp(HttpCase):
         self.assertEqual(parsed.in_response_to, logout_id)
         self.assertEqual((parsed.status, parsed.sub_status), (c.STATUS_SUCCESS, c.SUB_PARTIAL_LOGOUT))
         self.assertFalse(self.env["saml_idp.session"].search([]))
+
+    def test_absent_relay_state_is_not_sent(self):
+        """No RelayState in, none out: neither an empty parameter nor an error."""
+        self.authenticate("saml_user", "saml_user_pw1")
+        _id, xml = self._authn_request()
+        _action, fields, _root = self._saml_response(
+            self._follow(self._send_redirect("/saml/idp/sso", "SAMLRequest", xml))
+        )
+        self.assertNotIn("RelayState", fields)
+        # The application asks for logout without a RelayState and gets its answer over the redirect binding.
+        session = self.env["saml_idp.session"].search([("sp_id", "=", self.sp.id)])
+        _logout_id, xml = self._logout_request(
+            SP_ENTITY, session.name_id, session.name_id_format, [session.session_index]
+        )
+        entry = self._send_redirect("/saml/idp/slo", "SAMLRequest", xml)
+        message, _answer = self._decode_redirect_to(self.url_open(self._local(entry), allow_redirects=False), SP_SLO)
+        self.assertEqual(message.param, "SAMLResponse")
+        self.assertIsNone(message.relay_state)
 
     def test_single_logout_must_be_signed(self):
         _id, xml = self._logout_request(SP_ENTITY, "saml_user", c.NAMEID_UNSPECIFIED)
@@ -698,6 +749,20 @@ class TestSamlIdp(HttpCase):
             self.sp.acs_ids = [(0, 0, {"url": "javascript:alert(1)", "index": 5})]
         with self.assertRaises(ValidationError):
             self.sp.acs_ids = [(0, 0, {"url": "https://sp.example.com/acs2", "index": 0})]
+        # Plain http for an endpoint only while plain http is allowed at all.
+        compat.set_param_bool(self.env, PARAM_ALLOW_HTTP, False)
+        with self.assertRaises(ValidationError):
+            self.sp.acs_ids = [(0, 0, {"url": "http://sp.example.com/acs3", "index": 7})]
+        with self.assertRaises(ValidationError):
+            self.sp.slo_url = "http://sp.example.com/slo"
+        with self.assertRaises(ValidationError):
+            self.sp.slo_response_url = "http://sp.example.com/slo-done"
+        compat.set_param_bool(self.env, PARAM_ALLOW_HTTP, True)
+        self.sp.write({
+            "slo_url": "http://sp.example.com/slo",
+            "acs_ids": [(0, 0, {"url": "http://sp.example.com/acs3", "index": 7})],
+        })
+        self.sp.slo_url = SP_SLO
         with self.assertRaises(ValidationError):
             self.sp.assertion_lifetime = 5
         with self.assertRaises(ValidationError):
