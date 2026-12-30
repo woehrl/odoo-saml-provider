@@ -43,13 +43,19 @@ def login_address(user):
     return login if tools.email_normalize(login) else ""
 
 
-def endpoint_problem(url):
-    """Why a URL cannot be used as an SP endpoint, or None."""
+def endpoint_problem(url, allow_http=False):
+    """Why a URL cannot be used as an SP endpoint, or None.
+
+    Assertions and logout messages are sent there through the browser: over
+    plain http anybody on the way could read or replace them.
+    """
     parts = urlsplit(url or "")
     if parts.scheme not in ("http", "https") or not parts.netloc:
         return "must be an absolute http(s) URL"
     if parts.fragment:
         return "must not contain a fragment"
+    if parts.scheme != "https" and not allow_http:
+        return "must use https (plain http is accepted only while Allow Plain HTTP is on in the settings)"
     return None
 
 
@@ -203,9 +209,10 @@ class SamlIdpServiceProvider(models.Model):
 
     @api.constrains("slo_url", "slo_response_url")
     def _check_slo_urls(self):
+        allow_http = self.env["saml_idp.provider"]._config().allow_http
         for sp in self:
             for url in (sp.slo_url, sp.slo_response_url):
-                problem = url and endpoint_problem(url)
+                problem = url and endpoint_problem(url, allow_http)
                 if problem:
                     raise ValidationError(self.env._("Single Logout URL %(url)s %(problem)s.", url=url, problem=problem))
 
@@ -429,8 +436,9 @@ class SamlIdpAcs(models.Model):
 
     @api.constrains("url")
     def _check_url(self):
+        allow_http = self.env["saml_idp.provider"]._config().allow_http
         for acs in self:
-            problem = endpoint_problem(acs.url)
+            problem = endpoint_problem(acs.url, allow_http)
             if problem:
                 raise ValidationError(self.env._("ACS URL %(url)s %(problem)s.", url=acs.url, problem=problem))
 
