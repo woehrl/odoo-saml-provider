@@ -3,6 +3,7 @@
     "summary": "Sign in to other applications with your Odoo account: Odoo as SAML 2.0 identity provider (IdP) for single sign-on (SSO)",
     "version": "18.0.1.3.1",
     "author": "Florian Wöhrl",
+    "website": "https://github.com/woehrl/odoo-saml-provider",
     "support": "fw@woehrl.biz",
     "images": ["static/description/cover.png"],
     "license": "LGPL-3",
